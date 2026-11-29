@@ -75,7 +75,7 @@ jobs:
 
       - name: Preserve synthetic dashboard review
         if: always()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: journey-evidence-${{ github.run_id }}
           path: ${{ runner.temp }}/project-unveiled-journey-evidence
@@ -116,7 +116,7 @@ jobs:
 
       - name: Preserve synthetic bundle checkout review
         if: always()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: bundle-checkout-review-${{ github.run_id }}
           path: ${{ runner.temp }}/bundle-checkout-review
@@ -134,7 +134,7 @@ jobs:
 
       - name: Preserve synthetic guided research review
         if: always()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: guided-research-review-${{ github.run_id }}
           path: |

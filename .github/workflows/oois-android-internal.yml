@@ -89,7 +89,7 @@ jobs:
           cp PLAY-INTERNAL-TEST.md internal-package/
           cd internal-package
           sha256sum "OOIS-Field-Mapper-${OOIS_VERSION_NAME}-internal.aab" > SHA256SUMS.txt
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: OOIS-Play-Internal-${{ inputs.version_name }}
           path: oois/field-mapper/internal-package/
