@@ -89,8 +89,13 @@ with tempfile.TemporaryDirectory(prefix='bobsome1-contact-') as temporary:
         assert rows[0]['delete_after_utc'] > rows[0]['submitted_at_utc']
         assert (queue.stat().st_mode & 0o777) == 0o600
         assert (private.stat().st_mode & 0o777) == 0o750
-        status, headers, _ = request(data=brief(), headers={'Accept': 'text/html'})
+        script = brief(offer='content-script', business='Synthetic script project',
+                       problem='Turn one supplied teaching into a short video script.',
+                       win='A clear 60-second script with one call to action.')
+        status, headers, _ = request(data=script, headers={'Accept': 'text/html'})
         assert status == 303 and headers['Location'] == '/services/contact-received.html'
+        record = json.loads(queue.read_text())[-1]
+        assert record['offer'] == 'content-script' and record['business'] == script['business']
 
         assert request(data=brief(offer='partnership', problem='short'))[0] == 422
         assert request(data=brief(offer='partnership', win=''))[0] == 422
@@ -116,6 +121,7 @@ with tempfile.TemporaryDirectory(prefix='bobsome1-contact-') as temporary:
         status, headers, body = request('/owner/leads.php', 'GET', headers=auth)
         assert status == 200 and 'visitor@example.invalid' in body
         assert '$250 Visibility Starter' in body and 'scope request only' in body
+        assert '$125 Message-to-Script Starter' in body and 'scope request only' in body
         assert 'Partnership or sponsorship' in body and 'not payment or approval' in body
         assert 'Contribution' in body and 'Expected return' in body and 'End of the trial' in body
         assert 'A documented &lt;comparison&gt;.' in body
@@ -154,7 +160,7 @@ with tempfile.TemporaryDirectory(prefix='bobsome1-contact-') as temporary:
         assert request(data=brief())[0] == 500
         assert request('/owner/leads.php', 'GET', headers=auth)[0] == 503
         assert hashlib.sha256(target.read_bytes()).hexdigest() == digest
-        print('Service contact flow passed: generic/Starter/partnership save and receipts, JSON errors, origin/method/body/URL guards, '
+        print('Service contact flow passed: generic/Visibility/Script/partnership save and receipts, JSON errors, origin/method/body/URL guards, '
               'rate limits, private permissions, owner auth, escaped output, retention, corrupt/symlink storage.')
     finally:
         server.terminate()

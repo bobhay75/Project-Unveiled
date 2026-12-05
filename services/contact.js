@@ -19,6 +19,7 @@
   const selectedOffer = form.querySelector('[data-selected-offer]');
   const offerField = form.querySelector('[data-selected-offer-id]');
   const partnerOffer = form.querySelector('[data-partnership-offer]');
+  const scriptOffer = form.querySelector('[data-script-offer]');
   const copy = {
     'contact-eyebrow': 'Partners + sponsors',
     'contact-title': 'Propose a partnership',
@@ -36,8 +37,10 @@
   const placeholders = [business.placeholder, problem.placeholder, win.placeholder];
   const selectOffer = offer => {
     const partner = offer === 'partnership';
+    const script = offer === 'content-script';
     offerField.value = offer;
     partnerOffer.hidden = !partner;
+    scriptOffer.hidden = !script;
     selectedOffer.hidden = offer !== 'visibility-starter';
     document.getElementById('service-next-steps').hidden = partner;
     document.getElementById('partner-next-steps').hidden = !partner;
@@ -52,9 +55,12 @@
     if (offer === 'visibility-starter' && !problem.value) {
       problem.placeholder = 'Which offer or customer step should the Visibility Starter focus on?';
     }
+    if (script && !problem.value) {
+      problem.placeholder = 'What is the one teaching, offer, testimony or idea this script must communicate?';
+    }
   };
   // Only fixed public inquiry types can be selected. Never render URL text as HTML.
-  selectOffer(['visibility-starter', 'partnership'].includes(requestedOffer) ? requestedOffer : '');
+  selectOffer(['visibility-starter', 'content-script', 'partnership'].includes(requestedOffer) ? requestedOffer : '');
   document.querySelectorAll('[data-starter-scope]').forEach(link => {
     link.addEventListener('click', event => {
       if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;

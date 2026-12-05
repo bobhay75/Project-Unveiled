@@ -1,6 +1,7 @@
 .htaccess
 .well-known/security.txt
 assets/css/bobsome1-command-center.css
+assets/css/project-unveiled-campaign.css
 assets/css/unveiled-journey.css
 assets/css/unveiled-prompt.css
 assets/js/bobsome1-command-center.js
@@ -71,6 +72,7 @@ book/unveiled-journey-lib.php
 book/updates.html
 campaigns/.htaccess
 campaigns/kingdom-or-costume/index.html
+campaigns/the-accuser/index.html
 images/chapter-01-truth-questions.png
 images/chapter-01-truth-questions.webp
 images/chapter-12-body-alive.png
