@@ -40,7 +40,7 @@
     const script = offer === 'content-script';
     offerField.value = offer;
     partnerOffer.hidden = !partner;
-    scriptOffer.hidden = !script;
+    if (scriptOffer) scriptOffer.hidden = !script;
     selectedOffer.hidden = offer !== 'visibility-starter';
     document.getElementById('service-next-steps').hidden = partner;
     document.getElementById('partner-next-steps').hidden = !partner;
