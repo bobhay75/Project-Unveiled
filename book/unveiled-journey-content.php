@@ -241,6 +241,10 @@ Write a declaration beginning, “I will no longer be afraid to…” Finish it 
 
 https://bobsome1.com/book/read/?utm_source=email&utm_medium=journey&utm_campaign=7-day-unveiled&utm_content=day-7
 
+If you want the downloadable illustrated edition and its study tools, the complete Project Unveiled bundle is $7—one payment, no subscription:
+
+https://bobsome1.com/store/checkout/index.php?utm_source=email&utm_medium=journey&utm_campaign=7-day-unveiled&utm_content=day-7-bundle
+
 The door is open.
 
 Keep seeking,
@@ -267,6 +271,14 @@ https://bobsome1.com/unveiled/
 Continue with the complete book:
 
 https://bobsome1.com/book/read/?utm_source=email&utm_medium=journey&utm_campaign=7-day-unveiled&utm_content=handoff
+
+Get the complete $7 study bundle—the illustrated ebook, offline timeline, Deep Study Guide, and No More Milk advanced theology kit:
+
+https://bobsome1.com/store/checkout/index.php?utm_source=email&utm_medium=journey&utm_campaign=7-day-unveiled&utm_content=handoff-bundle
+
+Or help keep the writing, research, publishing, and distribution moving with an amount you choose. Personal support is voluntary and is not represented as a tax-deductible charitable donation:
+
+https://paypal.me/Bobsome1975
 
 Truth is not afraid of questions.
 

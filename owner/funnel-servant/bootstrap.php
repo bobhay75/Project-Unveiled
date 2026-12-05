@@ -159,6 +159,9 @@ function fs_destination_map(): array {
         'timeline' => ['/book/timeline.html', 'Interactive Historical Timeline'],
         'research' => ['/book/research.html', 'Research and Evidence'],
         'support' => ['/book/read/support-right-hand.html', 'Support Right Hand Ministry'],
+        'revenue-campaign' => ['/campaigns/the-accuser/', 'The Accuser revenue campaign'],
+        'study-bundle' => ['/store/checkout/index.php', 'Complete Study Bundle checkout'],
+        'script-starter' => ['/services/?offer=content-script#contact', 'Message-to-Script Starter'],
         'paypal' => ['https://paypal.me/Bobsome1975', 'Direct PayPal Support'],
     ];
 }
@@ -304,6 +307,13 @@ function fs_campaign_templates(): array {
             'body'=>'Project Unveiled investigates the difference between the access Jesus opened and the systems later built around that access. The point is not rebellion for its own sake. The point is truth that can withstand examination.',
             'cta'=>'Read the free investigation:', 'destination'=>'/book/read/chapter-05.html',
             'content_label'=>'who-hung-veil', 'hashtags'=>'#ProjectUnveiled #TearTheVeil #SeekAndFind',
+        ],
+        'revenue'=>[
+            'title'=>'The Accuser: Truth Without Condemnation',
+            'hook'=>'If accusing God’s children is associated with the work of the adversary, why are we so quick to accuse one another?',
+            'body'=>'Project Unveiled examines the difference between correction and condemnation. Accountability protects people and addresses what happened. Condemnation turns somebody’s failure into entertainment and declares a life beyond redemption. Read the message, then choose your next honest step: begin free, get the complete $7 study bundle, request a custom script, or support the work.',
+            'cta'=>'Read The Accuser and choose your next step:', 'destination'=>'/campaigns/the-accuser/',
+            'content_label'=>'the-accuser-revenue', 'hashtags'=>'#ProjectUnveiled #TheAccuser #TruthInLove #TearTheVeil',
         ],
     ];
 }
