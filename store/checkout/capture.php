@@ -3,9 +3,9 @@ declare(strict_types=1);
 require_once __DIR__ . '/lib.php';
 try {
     $config = bc_boot('POST');
-    bc_post();
+    bc_post($config);
     $order = bc_session_order($config);
-    if ($order['state'] === 'paid') bc_success($order);
+    if ($order['state'] === 'paid') bc_show_paid_order($config, $order);
     $mayCharge = bc_capture_may_charge($order, time());
     // A timeout may follow a successful capture. Reconcile through PayPal below;
     // never create a fresh order or idempotency key to resolve that ambiguity.

@@ -1,0 +1,6 @@
+<Files "script-order-lib.php">
+  Require all denied
+</Files>
+<Files "script-order.php">
+  LimitRequestBody 4096
+</Files>

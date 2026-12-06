@@ -3,7 +3,7 @@ declare(strict_types=1);
 require_once __DIR__ . '/lib.php';
 try {
     $config = bc_boot('POST');
-    bc_post();
+    bc_post($config);
     $order = bc_session_order($config);
     $now = time();
     if ($now - (int)($_SESSION['last_check_at'] ?? 0) < 5) {

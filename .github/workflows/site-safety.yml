@@ -96,6 +96,11 @@ jobs:
       - name: Test service briefs and protected owner inbox
         run: python3 tests/services/contact-flow.py
 
+      - name: Test Message-to-Script invoices and private delivery
+        run: |
+          php tests/services/script-order-contract.php
+          python3 tests/services/script-order-http.py
+
       - name: Test conversion paths and service form behavior
         run: node tests/services/conversion-flow.mjs
 
