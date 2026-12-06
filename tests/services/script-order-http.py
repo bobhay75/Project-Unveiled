@@ -59,7 +59,7 @@ with tempfile.TemporaryDirectory(prefix='script-order-http-') as temporary:
         else:
             raise AssertionError('PHP server failed to start')
         assert status == 200 and 'Private access code' in content
-        assert 'no-store' in headers['Cache-Control'] and headers['Referrer-Policy'] == 'no-referrer'
+        assert 'no-store' in headers['Cache-Control'] and headers['Referrer-Policy'] == 'same-origin'
         assert request(**{'X-Fixture-Owner': '', 'Host': HOST})[0] == 404
         assert request(**{'Host': 'bobsome1.com'})[0] == 404
         assert request('PUT')[0] == 405

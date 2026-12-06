@@ -6,7 +6,7 @@ require_once __DIR__ . '/script-order-lib.php';
 header('Cache-Control: private, no-store, max-age=0');
 header('X-Content-Type-Options: nosniff');
 header('X-Robots-Tag: noindex, nofollow, noarchive');
-header('Referrer-Policy: no-referrer');
+header('Referrer-Policy: same-origin');
 header('X-Frame-Options: DENY');
 header("Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'");
 

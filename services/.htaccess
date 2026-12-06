@@ -3,4 +3,7 @@
 </Files>
 <Files "script-order.php">
   LimitRequestBody 4096
+  <IfModule mod_headers.c>
+    Header always set Referrer-Policy "same-origin"
+  </IfModule>
 </Files>

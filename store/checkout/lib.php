@@ -322,7 +322,7 @@ function bc_headers(): void
     header('Cache-Control: no-store, max-age=0');
     header('Pragma: no-cache');
     header('X-Content-Type-Options: nosniff');
-    header('Referrer-Policy: no-referrer');
+    header('Referrer-Policy: same-origin');
     header('X-Robots-Tag: noindex, nofollow');
     $destinations = in_array(basename((string)($_SERVER['SCRIPT_NAME'] ?? '')), ['index.php', 'start.php'], true)
         ? ' https://www.paypal.com https://paypal.com https://www.sandbox.paypal.com https://sandbox.paypal.com' : '';

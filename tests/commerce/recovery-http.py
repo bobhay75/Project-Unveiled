@@ -272,7 +272,7 @@ with server() as (base, private):
         check('action="download.php"' in body, "Verified recovery offers the original bundle")
         calls = [json.loads(line) for line in (private / "provider-calls.jsonl").read_text().splitlines()]
         check(calls == [["POST", "/v1/oauth2/token"], ["GET", "/v2/checkout/orders/ORDERRECOVERY123"], ["GET", "/v2/payments/captures/CAPTURETEST12345"]], "Recovery authenticates then only reads the saved payment and current capture")
-        check("no-store" in headers.get("Cache-Control", "") and headers.get("Referrer-Policy") == "no-referrer", "Recovery page is private and does not leak a referrer")
+        check("no-store" in headers.get("Cache-Control", "") and headers.get("Referrer-Policy") == "same-origin", "Recovery preserves its form origin and keeps referrers on-site")
         ledger = json.loads((private / "orders.json").read_text())
         check(len(ledger["orders"]) == 1 and ledger["orders"]["a" * 32]["state"] == "paid", "Exactly one original order is fulfilled")
         check(request(base, "/store/checkout/check.php", cookie, {"csrf": csrf})[0] == 429, "Rapid provider rechecks are limited")
