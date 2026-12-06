@@ -6,7 +6,7 @@ try {
     $order = bc_session_order($config);
     $remoteId = $_GET['token'] ?? null;
     if (!is_string($remoteId) || $remoteId !== $order['paypal_order_id']) bc_fail('The PayPal return does not match this browser checkout.', 400);
-    if ($order['state'] === 'paid') bc_success($order);
+    if ($order['state'] === 'paid') bc_show_paid_order($config, $order);
     if ($order['state'] !== 'created') bc_fail('This checkout needs owner verification. If you paid, contact purchase support.', 409);
     $reconcileOnly = $order['checkout_expires_at'] <= time() || is_int($order['capture_attempted_at'] ?? null);
     $notice = $config['mode'] === 'sandbox' ? '<p class="notice">Sandbox test: no live purchase.</p>' : '';

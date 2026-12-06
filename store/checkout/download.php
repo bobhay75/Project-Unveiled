@@ -3,10 +3,14 @@ declare(strict_types=1);
 require_once __DIR__ . '/lib.php';
 try {
     $config = bc_boot('POST');
-    bc_post();
-    $order = bc_session_order($config);
+    bc_post($config);
     $token = $_POST['token'] ?? null;
     if (!is_string($token)) bc_fail('Invalid download request.', 403);
+    $recoveryId = $_SESSION['recovery_order_id'] ?? null;
+    $recoveryToken = $_SESSION['recovery_download_token'] ?? null;
+    $order = is_string($recoveryId) && is_string($recoveryToken) && hash_equals($recoveryToken, $token)
+        ? bc_order($config, $recoveryId) : bc_session_order($config);
+    bc_require_order_asset($config, $order);
     bc_download_eligible($order, $token, time());
     if (!bc_paypal_id((string)$order['capture_id'])) bc_fail();
     $file = bc_open_delivery_file($config);

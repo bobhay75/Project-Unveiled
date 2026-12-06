@@ -131,11 +131,15 @@ questions/questions.css
 questions/what-did-nicaea-decide.html
 questions/who-decided-bible-canon.html
 robots.txt
+services/.htaccess
 services/assets/bobsome1-operations-desk.webp
 services/contact-received.html
 services/contact-submit.php
 services/contact.js
 services/index.html
+services/script-order-lib.php
+services/script-order.js
+services/script-order.php
 services/services.css
 sitemap.xml
 store/checkout/.htaccess
@@ -145,6 +149,9 @@ store/checkout/config.example.php
 store/checkout/download.php
 store/checkout/index.php
 store/checkout/lib.php
+store/checkout/receipt.php
+store/checkout/recover.php
+store/checkout/recovery.js
 store/checkout/return.php
 store/checkout/start.php
 store/index.html
