@@ -92,6 +92,12 @@ living-story/index.html
 living-story/lib.php
 living-story/style.css
 llms.txt
+members/.htaccess
+members/api.php
+members/app.js
+members/core.php
+members/index.html
+members/style.css
 owner/.htaccess
 owner/funnel-servant/.htaccess
 owner/funnel-servant/analytics.php
