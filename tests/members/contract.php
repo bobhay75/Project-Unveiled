@@ -31,7 +31,7 @@ $d=pu_db(['private_dir'=>$dir]);$r=pu_register($d,'reader','test-long-password')
 pu_limit($d,'daily-user',2,86400);pu_limit($d,'daily-user',2,86400);rejects(fn()=>pu_limit($d,'daily-user',2,86400),429,'AI quota fails closed');
 }finally{unset($d);foreach(glob($dir.'/*') as $f)unlink($f);rmdir($dir);}
 $source=['excerpt'=>'chapter text','url'=>'/book/read/chapter-01.html#start-reading','works'=>'/book/read/appendix-e.html'];$config=['ai_key'=>str_repeat('x',24)];
-$out=pu_ai($config,'question',$source,function($url,$headers,$raw,$method){$p=json_decode($raw,true);ok($p['store']===false&&$p['max_output_tokens']===600,'AI bounded and store disabled');ok(str_contains($p['input'],'chapter text'),'grounded prompt');return ['status'=>'completed','output'=>[['content'=>[['type'=>'output_text','text'=>'fixture answer']]]];});
+$out=pu_ai($config,'question',$source,function($url,$headers,$raw,$method){$p=json_decode($raw,true);ok($p['store']===false&&$p['max_output_tokens']===600,'AI bounded and store disabled');ok(str_contains($p['input'],'chapter text'),'grounded prompt');$part=['type'=>'output_text','text'=>'fixture answer']; $message=['content'=>[$part]]; return ['status'=>'completed','output'=>[$message]];});
 ok($out==='fixture answer','AI fixture output');
 rejects(fn()=>pu_ai($config,'question',$source,fn()=>['status'=>'incomplete']),502,'incomplete AI denied');
 echo "$n checks passed".PHP_EOL;
