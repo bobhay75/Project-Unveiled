@@ -23,6 +23,15 @@ php scripts/member-sandbox-acceptance.php --account=pu_test_buyer --expect=unpai
 
 The program refuses live mode before provider requests and validates each configured plan against the PayPal sandbox API. Account checks use a pre-existing test user and a read-only database query; no subscription creation, charge, cancellation, refund, or credential output occurs. Exit 0 means the specified read-only checks passed; 1 indicates a mismatch; 2 means blocked or invalid setup. Never interpret local fixtures or missing credentials as a real PayPal pass. Preserve redacted output and separately record the hosted browser flow, approval, failed checkout/recovery, payment entitlement, cancellation, refund/reversal, and renewal. Do not publish sandbox credentials, buyer identity, or transaction identifiers. Deployment remains disabled until the full acceptance gate is reviewed.
 
+
+### Optional GitHub-hosted plan preflight (no hosted member or payment changes)
+Use the existing Site safety checks workflow's manual dispatch on `feature/study-circle-membership-pilot`. The preflight job is skipped on ordinary PR runs. It requires the dedicated GitHub Actions environment `pu-paypal-sandbox`. Before dispatch, the repository owner must configure that environment, restrict deployments to this reviewed pilot branch, and require owner review where supported. Inspect the exact branch and workflow before granting environment access. Never place production credentials in this environment.
+
+- Environment secrets: `PU_SANDBOX_CLIENT_ID`, `PU_SANDBOX_CLIENT_SECRET` from the authorized PayPal Sandbox REST app.
+- Environment variables: `PU_SANDBOX_PLAN_9`, `PU_SANDBOX_PLAN_19`, `PU_SANDBOX_PLAN_33` — matching active USD monthly sandbox plan IDs.
+- Run Site safety checks manually on the exact pilot branch and approve the protected environment job. Missing settings fail (not pass). The job generates a temporary, private mode-0600 config with sandbox mode forced and deletes it on exit. It calls the read-only plan acceptance command; it does not create plans, subscriptions, payments, refunds or member accounts.
+- Successful preflight provides API/plan evidence only. It is not a hosted browser payment acceptance or permission to merge/deploy. Do not expose or transfer credentials in PR comments or chat.
+
 ## Monetization
 - Public reader and free Journey -> $7 study bundle -> $9/$19/$33 membership -> $125 script service for buyers with a defined need.
 - Pilot targets: 25, 100, 250 members at illustrative $15 weighted monthly contribution = $375, $1,500, $3,750 gross monthly recurring revenue (before PayPal fees, churn, refunds, hosting, AI and labor). Not forecasts.
