@@ -34,4 +34,18 @@ $source=['excerpt'=>'chapter text','url'=>'/book/read/chapter-01.html#start-read
 $out=pu_ai($config,'question',$source,function($url,$headers,$raw,$method){$p=json_decode($raw,true);ok($p['store']===false&&$p['max_output_tokens']===600,'AI bounded and store disabled');ok(str_contains($p['input'],'chapter text'),'grounded prompt');$part=['type'=>'output_text','text'=>'fixture answer']; $message=['content'=>[$part]]; return ['status'=>'completed','output'=>[$message]];});
 ok($out==='fixture answer','AI fixture output');
 rejects(fn()=>pu_ai($config,'question',$source,fn()=>['status'=>'incomplete']),502,'incomplete AI denied');
+// Sandbox acceptance command: missing config and live mode must stop without provider calls.
+$cmd=escapeshellarg(PHP_BINARY).' '.escapeshellarg(__DIR__.'/../../scripts/member-sandbox-acceptance.php');
+$lines=[];$rc=0;exec("PU_MEMBERS_CONFIG='' ".$cmd.' 2>&1',$lines,$rc);
+ok($rc===2&&str_contains(implode("\n",$lines),'BLOCKED: sandbox configuration'),'sandbox CLI missing configuration blocked');
+$dir=sys_get_temp_dir().'/pu-sandbox-test-'.bin2hex(random_bytes(8));mkdir($dir,0700);
+$privateConfig=$dir.'/fixture.php';
+try{
+    $cfg=['enabled'=>true,'mode'=>'live','live_approved'=>true,'origin'=>'https://bobsome1.com','private_dir'=>$dir,'client_id'=>str_repeat('x',24),'client_secret'=>str_repeat('y',24),'rate_secret'=>str_repeat('z',24),'plans'=>$c['plans']];
+    file_put_contents($privateConfig,'<?php return '.var_export($cfg,true).';');chmod($privateConfig,0600);
+    $lines=[];exec('PU_MEMBERS_CONFIG='.escapeshellarg($privateConfig).' '.$cmd.' 2>&1',$lines,$rc);
+    ok($rc===2&&str_contains(implode("\n",$lines),'sandbox mode is required; no PayPal request sent'),'sandbox CLI refuses configured live mode');
+    $lines=[];exec('PU_MEMBERS_CONFIG='.escapeshellarg($privateConfig).' '.$cmd.' --expect=paid 2>&1',$lines,$rc);
+    ok($rc===2&&str_contains(implode("\n",$lines),'Usage:'),'sandbox CLI requires explicit test account and expected result');
+}finally{unlink($privateConfig);rmdir($dir);}
 echo "$n checks passed".PHP_EOL;
