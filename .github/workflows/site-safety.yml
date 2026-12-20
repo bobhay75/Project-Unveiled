@@ -51,6 +51,7 @@ jobs:
         run: |
           php -r 'exit(extension_loaded("pdo_sqlite") ? 0 : 1);'
           php tests/members/contract.php
+          node tests/members/browser.mjs
 
       - name: Validate PHP syntax
         shell: bash
