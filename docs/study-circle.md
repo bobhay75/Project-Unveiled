@@ -9,6 +9,20 @@ A review candidate, not a live offer. The complete public reader is free. Propos
 5. First pilot is capped at 1,000 accounts and 10,000 posts. Owner moderation CLI is private; install PHP CLI access outside public_html. Before public launch, add owner-operated account deletion/data-retention workflow, audit of private backups, a durable subscription event/reconciliation ledger with verified PayPal webhooks, seller refunds/support process, renewal/support communications, and a reviewed cancellation/access policy. Stale checkout or cancelled account re-enrollment needs owner reconciliation; never create a second subscription to bypass this.
 6. Run full site deployment review. No production changes by merging or uploading until separately authorized, and do not switch to live merely because tests pass.
 
+## Read-only sandbox acceptance command
+On the authorized protected PHP host, run from the private checkout (not public_html). Set `PU_MEMBERS_CONFIG` to the absolute private config path in the host shell or securely provisioned environment, never in repository content, chat, or a command that displays credentials.
+
+```sh
+php scripts/member-sandbox-acceptance.php
+php scripts/member-sandbox-acceptance.php --account=pu_test_buyer --expect=unpaid
+# Complete the actual sandbox buyer approval in the protected website.
+php scripts/member-sandbox-acceptance.php --account=pu_test_buyer --expect=paid
+# After testing cancellation or an actual sandbox refund/reversal:
+php scripts/member-sandbox-acceptance.php --account=pu_test_buyer --expect=unpaid
+```
+
+The program refuses live mode before provider requests and validates each configured plan against the PayPal sandbox API. Account checks use a pre-existing test user and a read-only database query; no subscription creation, charge, cancellation, refund, or credential output occurs. Exit 0 means the specified read-only checks passed; 1 indicates a mismatch; 2 means blocked or invalid setup. Never interpret local fixtures or missing credentials as a real PayPal pass. Preserve redacted output and separately record the hosted browser flow, approval, failed checkout/recovery, payment entitlement, cancellation, refund/reversal, and renewal. Do not publish sandbox credentials, buyer identity, or transaction identifiers. Deployment remains disabled until the full acceptance gate is reviewed.
+
 ## Monetization
 - Public reader and free Journey -> $7 study bundle -> $9/$19/$33 membership -> $125 script service for buyers with a defined need.
 - Pilot targets: 25, 100, 250 members at illustrative $15 weighted monthly contribution = $375, $1,500, $3,750 gross monthly recurring revenue (before PayPal fees, churn, refunds, hosting, AI and labor). Not forecasts.
