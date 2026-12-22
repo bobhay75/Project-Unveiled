@@ -24,6 +24,26 @@ The final response must begin with exactly one valid verdict and probability pai
 
 The probability remains an experimental, evidence-conditioned model estimate. It is not a calibrated measurement of objective truth.
 
+## Connections across sources
+
+The preliminary check asks the provider to explain any material connection in plain language within the existing one-search limit. Deep investigations also perform a structured comparison in PHP. It works in the full, evidence reuse and paid continuation profiles.
+
+Each web pass may supply up to four dated actions with public record identifiers. The parser accepts only known actions and calendar dates. The normalized URL must occur in that pass's search receipt and its title or path must contain the identifier. A name, date or amount alone cannot form a link. The comparison groups distinct dated actions by the same case-sensitive record ID and requires at least two domain families. It consolidates repeated observations and retains the contributing stages, including counterevidence. Existing synthesis reviews the candidates without an extra provider call. No link earns evidence-floor credit.
+
+Consider three synthetic records for BX-2025.
+
+| Premise | Reported event | Source stage |
+| --- | --- | --- |
+| P1 | Filed on February 28 | Primary |
+| P2 | Published on February 29 | Origin |
+| P3 | Withdrawn on June 12 | Counterevidence |
+
+If these dates refer to the same record in 2024 on a common calendar, P1 precedes P2 and P2 precedes P3. Transitivity places filing before withdrawal. Check each original for an effective date that differs from its publication date. Two events on the same day have no established order within the day. If an action has conflicting dates, the comparison suspends the sequence and asks whether the sources describe separate occurrences or a date needs correction.
+
+The workspace and downloaded JSON expose `event_connections` with the cited premises, rule, intermediate steps, conditional conclusion, limitations and a test that could overturn the conclusion. The result remains `unresolved`. A reused identifier, syndicated account or mistaken extraction can mislead. The application checks source metadata and temporal logic. A reviewer must still verify the underlying actions, dates, identity and source independence. Chronology alone says nothing about motive or causation. An empty list can reflect sparse metadata, missing dates, the extraction cap or a provider that emitted no usable rows. Older saved cases remain readable.
+
+Run `php tests/trust-worthy-public/event-connections.php` and `node --test tests/trust-worthy-public/guided-client.cjs` offline. Before activation, check the extraction rate, false links and unanswered cases against independently labeled records. To roll back, restore the prior PHP, JavaScript, CSS and deployment allowlist together. This change requires no schema migration or flag change.
+
 ## Functional follow-ups and export
 
 Completed findings can be downloaded as JSON with the analysis, evidence links, metrics and investigation identifier. The export contains no payment authorization or provider key.
@@ -48,11 +68,11 @@ Operator procedure: use the private case record and PayPal activity to reconcile
 
 ## Verification
 
-The repository gate runs PHP syntax/behavior, payment state regressions, 76 provider/origin/replay/paid failure recovery checks, 35 guided PHP HTTP checks, 82 paid-recovery HTTP checks, seven stream/follow-up JavaScript groups, source-family/authorization/evidence reuse checks and the existing preliminary/lab/analytics/private-storage regressions. The paid-recovery HTTP suite uses temporary private records and disables all outbound provider network functions. It verifies exact case/order/capture binding, direct refresh, lost handoff, completed-result retrieval, pending/review states, origin and expiry rejection, no recapture, and unchanged private file contents, names and permissions.
+The repository gate runs PHP syntax/behavior, payment state regressions, 76 provider/origin/replay/paid failure recovery checks, 35 guided PHP HTTP checks, 82 paid-recovery HTTP checks, eight client test groups, offline event comparison tests, source-family/authorization/evidence reuse checks and the existing preliminary/lab/analytics/private-storage regressions. The paid-recovery HTTP suite uses temporary private records and disables all outbound provider network functions. It verifies exact case/order/capture binding, direct refresh, lost handoff, completed-result retrieval, pending/review states, origin and expiry rejection, no recapture, and unchanged private file contents, names and permissions.
 
-A hosted Chrome gate renders the actual guided entry and workspace at 375px and 1280px, checks overflow and keyboard focus, and saves screenshots. At each width it also exercises nine real DOM assertions: claim-map approval, repeated-click protection, edited-map submission, receipts/results, safe text rendering, six follow-ups, original-result preservation, exported data and truncated-stream handling. It uses synthetic input and no provider key. This validates the client workflow, not real paid delivery or provider quality.
+A hosted Chrome gate renders the actual guided entry and workspace at 375px and 1280px, checks overflow and keyboard focus, and saves screenshots. Its ten workspace checks at each width cover claim-map approval, repeated-click protection, edited-map submission, receipts and results, safe text rendering, linked events and deductions, six follow-ups, original-result preservation, exported data and truncated-stream handling. It uses synthetic input and no provider key. This validates the client workflow, not real paid delivery or provider quality.
 
-A separate Chrome recovery fixture exercises the actual paid workspace at 375px and 1280px with synthetic responses: completed refresh, a dropped final stream, duplicate clicks, an explicit retry after pre-consumption rejection, safe rendering/export and finite pending polling. It contains no live payment or provider calls. Both browser gates must pass in hosted CI; the current local execution environment blocks Chrome's required sockets.
+A separate Chrome recovery fixture exercises the actual paid workspace at 375px and 1280px with synthetic responses: completed refresh, a dropped final stream, duplicate clicks, an explicit retry after pre-consumption rejection, safe rendering/export and finite pending polling. It contains no live payment or provider calls. Both browser gates must pass in hosted CI.
 
 The existing public lab asset manifest remains intact. New public files are explicitly registered in the sorted deployment allowlist. No private cases, credentials, owner tools or tests are publicly deployed.
 

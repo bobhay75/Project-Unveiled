@@ -214,6 +214,7 @@ truth/lib/prosper-authorization.php
 truth/lib/trust-worthy-ai.php
 truth/lib/trust-worthy-deep-reuse-v1.php
 truth/lib/trust-worthy-deep.php
+truth/lib/trust-worthy-events.php
 truth/lib/trust-worthy-funnel-v1.php
 truth/lib/trust-worthy-guided-access.php
 truth/lib/trust-worthy-paid.php

@@ -50,7 +50,7 @@ for (const page of ['guided','investigation']) {
     if(!match)throw new Error(`${name} did not produce browser evidence`);
     const evidence=JSON.parse(Buffer.from(match[1],'base64').toString('utf8'));
     if(evidence.width!==width||evidence.documentWidth>width+1||evidence.focusFailures.length||evidence.focusable<3||!evidence.heading)throw new Error(`${name} failed layout/focus: ${JSON.stringify(evidence)}`);
-    if(page==='investigation'&&(!evidence.behavior?.passed||evidence.behavior.checks!==9))throw new Error(`${name} failed actual UI behavior: ${JSON.stringify(evidence.behavior)}`);
+    if(page==='investigation'&&(!evidence.behavior?.passed||evidence.behavior.checks!==10))throw new Error(`${name} failed actual UI behavior: ${JSON.stringify(evidence.behavior)}`);
     if(page==='guided'&&evidence.deepAction!=='/truth/investigation.php')throw new Error('Guided form has the wrong action');
     writeFileSync(join(output,name+'-result.json'),JSON.stringify(evidence,null,2)+'\n');
     const capture=spawnSync(chrome,[...flags,`--screenshot=${png}`,pathToFileURL(wrapper).href],{encoding:'utf8',timeout:30000});

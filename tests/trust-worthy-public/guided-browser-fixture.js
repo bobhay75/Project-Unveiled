@@ -10,6 +10,14 @@ window.__runGuidedBehavior = async function () {
     { url: 'https://example.net/d', title: 'Synthetic corroboration', family: 'example.net' },
   ];
   const result = { ok: true, investigation_id: 'TW-SYNTHETIC-UI', claim: 'Synthetic original claim for browser verification', verdict: 'MIXED', probability: 47, analysis: 'VERDICT: MIXED\nPROBABILITY: 47\nSynthetic evidence <img src=x onerror=alert(1)> stays text.', sources, metrics: { evidence_floor_met: true, unique_sources: 4, source_families: 3, usage: { total_tokens: 100 } } };
+  result.event_connections = [{
+    record_id: 'BX-2025', status: 'unresolved',
+    premises: [
+      {date:'2025-01-02', action:'filed', references:[{...sources[0], stages:['primary']}]},
+      {date:'2025-03-12', action:'withdrawn', references:[{...sources[2], stages:['counter']}]},
+    ],
+    inference:{rule:'Calendar order', steps:['P1 precedes P2 by date.'], conclusion:'Conditional sequence', test:'Check originals <img src=x onerror=alert(1)>'},
+  }];
   const originalFetch = window.fetch, originalSubmit = HTMLFormElement.prototype.submit, originalClick = HTMLAnchorElement.prototype.click, originalBlob = URL.createObjectURL, originalAlert = window.alert;
   window.alert = message => alerts.push(message);
   HTMLFormElement.prototype.submit = function () { branches.push({ action: this.getAttribute('action'), target: this.target, rel: this.rel, fields: Object.fromEntries(new FormData(this)) }); };
@@ -34,12 +42,19 @@ window.__runGuidedBehavior = async function () {
     require(requests[1].body.get('confirmed_map') === 'Synthetic map edited by the reviewer', 'Approved edited map reaches the request');
     require(!document.getElementById('resultPanel').hidden && document.getElementById('probability').textContent === '47%' && document.getElementById('receiptCount').textContent === '8', 'Actual result and receipt controls render');
     require(document.getElementById('analysis').textContent === result.analysis && !document.getElementById('analysis').querySelector('img') && alerts.length === 0, 'Provider analysis renders only as text');
+    const panel = document.querySelector('.event-connections');
+    const references = [...panel.querySelectorAll('a')];
+    references[0].focus();
+    require(panel.textContent.includes('BX-2025') && panel.textContent.includes('P1 precedes P2') &&
+      panel.textContent.includes('Check originals') && !panel.querySelector('img') && references.length === 2 &&
+      document.activeElement === references[0] && references[1].href === sources[2].url &&
+      document.documentElement.scrollWidth <= innerWidth + 1, 'Linked premises, keyboard access and inference stay readable');
     for (const button of document.querySelectorAll('[data-branch]')) button.click();
     require(branches.length === 6 && branches.every(branch => branch.action === '/truth/investigation.php' && branch.target === '_blank' && branch.rel.includes('noopener') && branch.fields.context.includes('unverified research lead')), 'All six follow-up controls create reviewable new requests');
     require(requests.length === 2 && !document.getElementById('resultPanel').hidden, 'Follow-up preparation leaves the original result available');
     document.getElementById('exportFinding').click();
     const exported = JSON.parse(await exportedBlob.text());
-    require(exportedName === 'Trust-Worthy-Finding.json' && exported.result.investigation_id === result.investigation_id && exported.result.sources.length === 4 && !JSON.stringify(exported).includes('synthetic-one-use-placeholder'), 'Download contains the finding and sources without an authorization token');
+    require(exportedName === 'Trust-Worthy-Finding.json' && exported.result.investigation_id === result.investigation_id && exported.result.sources.length === 4 && exported.result.event_connections[0].status === 'unresolved' && !JSON.stringify(exported).includes('synthetic-one-use-placeholder'), 'Download contains the finding and sources without an authorization token');
     truncated = true;
     document.getElementById('rebuildMapButton').click();
     await waitFor(() => !document.getElementById('claimMapPanel').hidden && !research.disabled);
