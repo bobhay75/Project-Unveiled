@@ -17,45 +17,57 @@ function pu_journey_ensure_private_dir(): string
 
 function pu_journey_read_json(string $file): array
 {
-    if (!is_file($file)) return [];
-    $decoded = json_decode((string) file_get_contents($file), true);
-    return is_array($decoded) ? $decoded : [];
+    if (is_link($file)) throw new RuntimeException('Private storage is unavailable.');
+    if (!file_exists($file)) return [];
+    $bytes = is_file($file) ? @file_get_contents($file) : false;
+    $decoded = $bytes === false ? null : json_decode($bytes, true);
+    if (!is_array($decoded)) throw new RuntimeException('Private storage could not be read.');
+    return $decoded;
 }
 
-function pu_journey_write_json(string $file, array $data): bool
+function pu_journey_save_json(string $file, array $data): void
 {
     $temporary = $file . '.tmp-' . bin2hex(random_bytes(4));
-    $json = json_encode($data, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES);
-    if ($json === false || file_put_contents($temporary, $json, LOCK_EX) === false) return false;
-    @chmod($temporary, 0640);
-    if (!@rename($temporary, $file)) {
+    $json = json_encode($data, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR);
+    if (is_link($file)
+        || @file_put_contents($temporary, $json, LOCK_EX) !== strlen($json)
+        || !@chmod($temporary, 0640)
+        || !@rename($temporary, $file)) {
         @unlink($temporary);
-        return false;
+        throw new RuntimeException('Private storage could not be saved.');
     }
-    return true;
 }
 
-function pu_journey_with_queue(callable $callback)
+function pu_journey_with_state(callable $callback)
 {
     $directory = pu_journey_ensure_private_dir();
-    $queueFile = $directory . '/journey-queue.json';
-    $lock = fopen($directory . '/journey-queue.lock', 'c');
-    if ($lock === false || !flock($lock, LOCK_EX)) {
-        if (is_resource($lock)) fclose($lock);
-        throw new RuntimeException('Journey queue is unavailable.');
-    }
-
+    $locks = [];
     try {
-        $queue = pu_journey_read_json($queueFile);
-        $result = $callback($queue);
-        if (!pu_journey_write_json($queueFile, $queue)) {
-            throw new RuntimeException('Journey queue could not be saved.');
+        // Signup, confirmation, unsubscribe, and each cron send use the same lock order.
+        foreach (['subscribers.lock', 'journey-queue.lock'] as $name) {
+            $path = $directory . '/' . $name;
+            $lock = is_link($path) ? false : @fopen($path, 'c');
+            if ($lock === false) throw new RuntimeException('Journey storage is unavailable.');
+            $locks[] = $lock;
+            if (!flock($lock, LOCK_EX)) throw new RuntimeException('Journey storage is busy.');
         }
-        return $result;
+        $subscribers = pu_journey_read_json($directory . '/subscribers.json');
+        $queue = pu_journey_read_json($directory . '/journey-queue.json');
+        return $callback($subscribers, $queue, $directory);
     } finally {
-        flock($lock, LOCK_UN);
-        fclose($lock);
+        foreach (array_reverse($locks) as $lock) {
+            flock($lock, LOCK_UN);
+            fclose($lock);
+        }
     }
+}
+
+function pu_journey_subscriber_index(array $subscribers, string $email): int|string|null
+{
+    foreach ($subscribers as $index => $row) {
+        if (is_array($row) && strtolower((string) ($row['email'] ?? '')) === $email) return $index;
+    }
+    return null;
 }
 
 function pu_journey_email_key(string $email): string
@@ -71,48 +83,48 @@ function pu_journey_mailing_address(): string
 
 function pu_smtp_response($socket): int
 {
-    $code = 0;
     while (($line = fgets($socket, 4096)) !== false) {
-        if (preg_match('/^(\d{3})([ -])/', $line, $match)) {
-            $code = (int) $match[1];
-            if ($match[2] === ' ') break;
-        }
+        if (!str_ends_with($line, "\n") || !preg_match('/^(\d{3})(?:([ -])|\r?\n)/', $line, $match)) return 0;
+        if (($match[2] ?? '') !== '-') return (int) $match[1];
     }
-    return $code;
+    return 0;
 }
 
 function pu_smtp_command($socket, string $command, array $expected): bool
 {
-    if (fwrite($socket, $command . "\r\n") === false) return false;
+    $command .= "\r\n";
+    if (@fwrite($socket, $command) !== strlen($command)) return false;
     return in_array(pu_smtp_response($socket), $expected, true);
 }
 
-function pu_smtp_mail(string $email, string $subject, string $body): bool
+/** A lost acknowledgement after DATA leaves delivery unknown and unsafe to retry. */
+function pu_smtp_mail(string $email, string $subject, string $body): string
 {
     $configFile = pu_journey_private_dir() . '/smtp.json';
     $config = is_file($configFile) ? json_decode((string) file_get_contents($configFile), true) : null;
-    if (!is_array($config)) return false;
+    if (!is_array($config)) return 'failed';
 
     $host = (string) ($config['host'] ?? '');
     $port = (int) ($config['port'] ?? 465);
     $username = (string) ($config['username'] ?? '');
     $password = (string) ($config['password'] ?? '');
     $from = (string) ($config['from'] ?? $username);
-    if ($host === '' || $username === '' || $password === '' || !filter_var($from, FILTER_VALIDATE_EMAIL)) return false;
+    if ($host === '' || $username === '' || $password === ''
+        || !filter_var($from, FILTER_VALIDATE_EMAIL) || !filter_var($email, FILTER_VALIDATE_EMAIL)) return 'failed';
 
     $socket = @stream_socket_client('ssl://' . $host . ':' . $port, $errorNumber, $errorMessage, 20);
-    if (!is_resource($socket)) return false;
+    if (!is_resource($socket)) return 'failed';
     stream_set_timeout($socket, 20);
 
     try {
-        if (pu_smtp_response($socket) !== 220) return false;
-        if (!pu_smtp_command($socket, 'EHLO bobsome1.com', [250])) return false;
-        if (!pu_smtp_command($socket, 'AUTH LOGIN', [334])) return false;
-        if (!pu_smtp_command($socket, base64_encode($username), [334])) return false;
-        if (!pu_smtp_command($socket, base64_encode($password), [235])) return false;
-        if (!pu_smtp_command($socket, 'MAIL FROM:<' . $from . '>', [250])) return false;
-        if (!pu_smtp_command($socket, 'RCPT TO:<' . $email . '>', [250, 251])) return false;
-        if (!pu_smtp_command($socket, 'DATA', [354])) return false;
+        if (pu_smtp_response($socket) !== 220
+            || !pu_smtp_command($socket, 'EHLO bobsome1.com', [250])
+            || !pu_smtp_command($socket, 'AUTH LOGIN', [334])
+            || !pu_smtp_command($socket, base64_encode($username), [334])
+            || !pu_smtp_command($socket, base64_encode($password), [235])
+            || !pu_smtp_command($socket, 'MAIL FROM:<' . $from . '>', [250])
+            || !pu_smtp_command($socket, 'RCPT TO:<' . $email . '>', [250, 251])
+            || !pu_smtp_command($socket, 'DATA', [354])) return 'failed';
 
         $safeSubject = str_replace(["\r", "\n"], '', $subject);
         $normalizedBody = str_replace(["\r\n", "\r"], "\n", wordwrap($body, 78));
@@ -129,19 +141,20 @@ function pu_smtp_mail(string $email, string $subject, string $body): bool
             '',
             str_replace("\n", "\r\n", $normalizedBody)
         ]);
-        if (fwrite($socket, $message . "\r\n.\r\n") === false) return false;
-        if (pu_smtp_response($socket) !== 250) return false;
-        pu_smtp_command($socket, 'QUIT', [221]);
-        return true;
+        $message .= "\r\n.\r\n";
+        if (@fwrite($socket, $message) !== strlen($message)) return 'unknown';
+        $response = pu_smtp_response($socket);
+        if ($response === 250) return 'accepted';
+        return $response >= 400 && $response < 600 ? 'failed' : 'unknown';
     } finally {
         fclose($socket);
     }
 }
 
-function pu_journey_mail(string $email, string $subject, string $body, bool $requireAddress = true): bool
+function pu_journey_mail(string $email, string $subject, string $body, bool $requireAddress = true): string
 {
     $address = pu_journey_mailing_address();
-    if ($requireAddress && $address === '') return false;
+    if ($requireAddress && $address === '') return 'failed';
     if (function_exists('mb_encode_mimeheader')) {
         $subject = mb_encode_mimeheader($subject, 'UTF-8');
     }

@@ -9,6 +9,9 @@ declare(strict_types=1);
 return [
     'enabled' => false,
     'mode' => 'sandbox', // Exactly sandbox or live. Verify sandbox before live.
+    'sandbox_origin' => '', // Separate HTTPS origin protected by cPanel Directory Privacy.
+    'email_delivery_enabled' => false, // Uses the existing private authorized SMTP configuration.
+    'sandbox_email_recipient' => '', // In sandbox, send only to this exact authorized test mailbox.
     'client_id' => '',
     'client_secret' => '',
     'merchant_id' => '', // PayPal merchant ID, NOT an email address.

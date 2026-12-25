@@ -3,12 +3,12 @@ declare(strict_types=1);
 require_once __DIR__ . '/lib.php';
 try {
     $config = bc_boot('POST');
-    bc_post();
+    bc_post($config);
     $now = time();
     if ($now - (int)($_SESSION['last_start_at'] ?? 0) < 5) bc_fail('Please wait a moment before retrying checkout.', 429);
     $_SESSION['last_start_at'] = $now;
     $order = isset($_SESSION['order_id']) ? bc_session_order($config) : null;
-    if (is_array($order) && $order['state'] === 'paid') bc_success($order);
+    if (is_array($order) && $order['state'] === 'paid') bc_show_paid_order($config, $order);
     if (is_array($order) && ($order['checkout_expires_at'] <= $now || !in_array($order['state'], ['creating', 'created'], true))) {
         bc_allow_new_order(['orders' => []], $order, $now); // Always rejects replacement.
     }

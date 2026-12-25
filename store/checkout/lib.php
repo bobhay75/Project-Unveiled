@@ -1,9 +1,7 @@
 <?php
 declare(strict_types=1);
 
-/* Small, fail-closed checkout. No card information, buyer email, webhook,
- * marketing signup, external mail, or client-selected price is handled here.
- */
+/* Checkout never handles card information or accepts a client-selected price. */
 const BC_ORIGIN = 'https://bobsome1.com';
 const BC_BASE = '/store/checkout/';
 const BC_SKU = 'project-unveiled-digital-edition';
@@ -14,6 +12,8 @@ const BC_MAX_LEDGER_BYTES = 10485760;
 const BC_CHECKOUT_TTL = 10800;
 const BC_DOWNLOAD_TTL = 86400;
 const BC_DOWNLOAD_LIMIT = 10;
+const BC_RECEIPT_TTL = 604800;
+const BC_RECEIPT_RESEND_INTERVAL = 600;
 const BC_PAID_RETENTION = 15552000; // 180 days after verified capture.
 const BC_ABANDONED_RETENTION = 604800; // Seven days after checkout creation.
 const BC_HOURLY_CREATION_LIMIT = 60;
@@ -24,6 +24,7 @@ const BC_BUNDLE_MANIFEST = 'bundle-manifest.json';
 const BC_BUNDLE_DOWNLOAD_NAME = 'Project-Unveiled-Complete-Study-Bundle.zip';
 const BC_BUNDLE_CONTENT_TYPE = 'application/zip';
 const BC_BUNDLE_COMPONENTS = ['illustrated-ebook', 'timeline', 'deep-study-guide', 'no-more-milk'];
+require_once __DIR__ . '/receipt.php';
 
 final class BcException extends RuntimeException
 {
@@ -71,6 +72,7 @@ function bc_config(): array
     if (!is_array($candidate) || ($candidate['enabled'] ?? false) !== true) {
         bc_fail('Automatic checkout is not active yet. Please use the purchase instructions in the store.');
     }
+    bc_check_environment($candidate);
     $config = bc_validate_config($candidate, $root);
     return $config;
 }
@@ -86,11 +88,44 @@ function bc_validate_config(array $config, string $publicRoot): array
         || !preg_match('/^[a-f0-9]{64}$/D', $config['asset_sha256'])) {
         bc_fail('Checkout needs its payment configuration verified.');
     }
+    if (isset($config['email_delivery_enabled']) && !is_bool($config['email_delivery_enabled'])) bc_fail();
+    if ($config['mode'] === 'sandbox' && ($config['email_delivery_enabled'] ?? false)
+        && bc_email($config['sandbox_email_recipient'] ?? null) === null) {
+        bc_fail('Configure an authorized test mailbox for sandbox receipts.');
+    }
     $config['private_dir'] = bc_private_path((string)($config['private_dir'] ?? ''), $publicRoot, true);
     $config['asset_path'] = bc_private_path((string)($config['asset_path'] ?? ''), $publicRoot);
     $config['bundle'] = bc_validate_bundle($config);
     if (!function_exists('curl_init')) bc_fail('Automatic checkout is not available on this server yet.');
     return $config;
+}
+
+function bc_checkout_origin(array $config): string
+{
+    if (($config['mode'] ?? '') !== 'sandbox') return BC_ORIGIN;
+    $origin = $config['sandbox_origin'] ?? null;
+    if (!is_string($origin) || !preg_match('#^https://(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$#D', $origin)
+        || in_array($origin, [BC_ORIGIN, 'https://www.bobsome1.com'], true)) {
+        bc_fail('Sandbox checkout requires a separate protected HTTPS hostname.', 403);
+    }
+    return $origin;
+}
+
+function bc_request_matches_origin(string $origin): bool
+{
+    return strtolower((string)($_SERVER['HTTP_HOST'] ?? '')) === parse_url($origin, PHP_URL_HOST)
+        && in_array(strtolower((string)($_SERVER['HTTPS'] ?? '')), ['on', '1'], true);
+}
+
+function bc_check_environment(array $config): void
+{
+    $origin = bc_checkout_origin($config);
+    if (($config['mode'] ?? '') === 'sandbox'
+        && (!bc_request_matches_origin($origin) || !is_string($_SERVER['REMOTE_USER'] ?? null)
+            || trim($_SERVER['REMOTE_USER']) === '')) {
+        bc_fail('Sign in to the protected sandbox checkout on its test hostname.', 403);
+    }
+    if (!bc_request_matches_origin($origin)) bc_fail('Please open checkout securely at ' . $origin . BC_BASE . '.', 400);
 }
 
 /* The archive is owner-reviewed content, never executable server code. It is
@@ -287,11 +322,12 @@ function bc_headers(): void
     header('Cache-Control: no-store, max-age=0');
     header('Pragma: no-cache');
     header('X-Content-Type-Options: nosniff');
-    header('Referrer-Policy: no-referrer');
+    header('Referrer-Policy: same-origin');
     header('X-Robots-Tag: noindex, nofollow');
     $destinations = in_array(basename((string)($_SERVER['SCRIPT_NAME'] ?? '')), ['index.php', 'start.php'], true)
         ? ' https://www.paypal.com https://paypal.com https://www.sandbox.paypal.com https://sandbox.paypal.com' : '';
-    header("Content-Security-Policy: default-src 'none'; style-src 'self' 'unsafe-inline'; form-action 'self'" . $destinations . "; base-uri 'none'; frame-ancestors 'none'");
+    $scripts = basename((string)($_SERVER['SCRIPT_NAME'] ?? '')) === 'recover.php' ? " script-src 'self';" : '';
+    header("Content-Security-Policy: default-src 'none';" . $scripts . " style-src 'self' 'unsafe-inline'; form-action 'self'" . $destinations . "; base-uri 'none'; frame-ancestors 'none'");
 }
 
 function bc_boot(string $method): array
@@ -300,10 +336,6 @@ function bc_boot(string $method): array
     if (($_SERVER['REQUEST_METHOD'] ?? '') !== $method) {
         header('Allow: ' . $method);
         bc_fail('This checkout action uses ' . $method . '.', 405);
-    }
-    if (strtolower((string)($_SERVER['HTTP_HOST'] ?? '')) !== 'bobsome1.com'
-        || !in_array(strtolower((string)($_SERVER['HTTPS'] ?? '')), ['on', '1'], true)) {
-        bc_fail('Please open checkout securely at https://bobsome1.com/store/checkout/.', 400);
     }
     $config = bc_config();
     $sessionDir = $config['private_dir'] . '/sessions';
@@ -328,12 +360,12 @@ function bc_boot(string $method): array
     return $config;
 }
 
-function bc_post(): void
+function bc_post(array $config = []): void
 {
     $origin = (string)($_SERVER['HTTP_ORIGIN'] ?? '');
     $fetchSite = (string)($_SERVER['HTTP_SEC_FETCH_SITE'] ?? '');
-    if (($origin !== '' && $origin !== BC_ORIGIN) || $fetchSite === 'cross-site') {
-        bc_fail('Open checkout on bobsome1.com and try again.', 403);
+    if (($origin !== '' && $origin !== bc_checkout_origin($config)) || $fetchSite === 'cross-site') {
+        bc_fail('Open the original checkout page and try again.', 403);
     }
     $contentType = strtolower(trim(explode(';', (string)($_SERVER['CONTENT_TYPE'] ?? ''))[0]));
     if ($contentType !== 'application/x-www-form-urlencoded' || (int)($_SERVER['CONTENT_LENGTH'] ?? 0) > 8192) {
@@ -370,7 +402,7 @@ function bc_error(Throwable $error): never
     $return = $existing
         ? '<p><a href="' . BC_BASE . '">Return to your existing checkout</a> to check the same payment without creating another charge.</p>'
         : '<p><a href="/store/">Return to the store</a></p>';
-    bc_page('Checkout needs attention', '<p>' . bc_h($message) . '</p><p>If PayPal already shows a charge, do not pay again. Keep your PayPal receipt and contact purchase support so Robert can verify and deliver your edition.</p>' . $return, $status);
+    bc_page('Checkout needs attention', '<p>' . bc_h($message) . '</p><p>If PayPal already shows a charge, keep your PayPal receipt. <a href="' . BC_BASE . 'recover.php">Recover your download</a> or contact purchase support to resolve the existing payment.</p>' . $return, $status);
 }
 
 /* A reload must retain the original checkout. The recovery action only reads
@@ -546,6 +578,7 @@ function bc_manual_content(): string
 function bc_create_payload(array $config, array $order): array
 {
     bc_require_order_asset($config, $order);
+    $origin = bc_checkout_origin($config);
     return ['intent' => 'CAPTURE', 'purchase_units' => [[
         'reference_id' => BC_SKU, 'custom_id' => $order['id'], 'invoice_id' => 'PU-' . $order['id'],
         'description' => 'Project Unveiled complete study bundle (ZIP)',
@@ -553,8 +586,8 @@ function bc_create_payload(array $config, array $order): array
         'amount' => ['currency_code' => BC_CURRENCY, 'value' => BC_AMOUNT],
     ]], 'payment_source' => ['paypal' => ['experience_context' => [
         'brand_name' => 'Bobsome1', 'shipping_preference' => 'NO_SHIPPING',
-        'user_action' => 'PAY_NOW', 'return_url' => BC_ORIGIN . BC_BASE . 'return.php',
-        'cancel_url' => BC_ORIGIN . BC_BASE . '?cancelled=1',
+        'user_action' => 'PAY_NOW', 'return_url' => $origin . BC_BASE . 'return.php',
+        'cancel_url' => $origin . BC_BASE . '?cancelled=1',
     ]]]];
 }
 
@@ -615,7 +648,7 @@ function bc_validate_paid_order(array $remote, array $local, string $merchantId)
  * test seam, never a request/configuration option. No create/capture call is
  * permitted on this path, even for an expired or uncertain checkout.
  */
-function bc_reconcile_order(array $config, array $order, ?callable $transport = null): array
+function bc_verify_saved_payment(array $config, array $order, ?callable $transport = null): array
 {
     bc_require_order_asset($config, $order);
     if (!in_array($order['state'] ?? '', ['created', 'paid'], true)
@@ -629,7 +662,14 @@ function bc_reconcile_order(array $config, array $order, ?callable $transport = 
     // before restoring a grant, as the download endpoint also does each time.
     $capture = $fetch($config, 'GET', '/v2/payments/captures/' . $captureId);
     bc_validate_capture($capture, $captureId);
-    return bc_store($config['private_dir'], static function (array &$ledger) use ($order, $captureId, $config): array {
+    $email = bc_email($remote['payment_source']['paypal']['email_address'] ?? null)
+        ?? bc_email($remote['payer']['email_address'] ?? null);
+    return [$captureId, $email];
+}
+
+function bc_record_payment(array $config, array $order, string $captureId, ?string $email): array
+{
+    return bc_store($config['private_dir'], static function (array &$ledger) use ($order, $captureId, $config, $email): array {
         $current = $ledger['orders'][$order['id']] ?? null;
         if (!is_array($current) || ($current['paypal_order_id'] ?? null) !== $order['paypal_order_id']) {
             bc_fail('The saved checkout changed. Contact purchase support without paying again.', 409);
@@ -640,9 +680,38 @@ function bc_reconcile_order(array $config, array $order, ?callable $transport = 
                 bc_fail('This payment has already been allocated.', 409);
             }
         }
-        $ledger['orders'][$order['id']] = bc_paid_transition($current, $captureId, time());
-        return $ledger['orders'][$order['id']];
+        $paid = bc_paid_transition($current, $captureId, time());
+        if ($current['state'] !== 'paid' && bc_receipts_enabled($config) && $email !== null
+            && bc_receipt_recipient_allowed($config, $email)) $paid['receipt_expected'] = true;
+        $ledger['orders'][$order['id']] = $paid;
+        return $paid;
     });
+}
+
+function bc_reconcile_order(array $config, array $order, ?callable $transport = null): array
+{
+    [$captureId, $email] = bc_verify_saved_payment($config, $order, $transport);
+    $paid = bc_record_payment($config, $order, $captureId, $email);
+    if ($email !== null && bc_initial_receipt_pending($config, $paid)) {
+        try {
+            bc_send_receipt($config, $paid, $email, false);
+        } catch (Throwable $error) {
+            error_log('Bobsome1 checkout could not send a verified receipt: ' . get_class($error));
+        }
+    }
+    return $paid;
+}
+
+function bc_show_paid_order(array $config, array $order): never
+{
+    if (bc_initial_receipt_pending($config, $order)) {
+        try {
+            $order = bc_reconcile_order($config, $order);
+        } catch (Throwable $error) {
+            error_log('Bobsome1 checkout could not resume a receipt attempt: ' . get_class($error));
+        }
+    }
+    bc_success($order);
 }
 
 function bc_paid_transition(array $order, string $captureId, int $now): array
@@ -661,9 +730,12 @@ function bc_paid_transition(array $order, string $captureId, int $now): array
 
 function bc_download_eligible(array $order, string $token, int $now): void
 {
+    $hash = hash('sha256', $token);
+    $recovery = is_string($order['recovery_token_hash'] ?? null) && hash_equals($order['recovery_token_hash'], $hash);
+    $expires = $recovery ? ($order['recovery_expires_at'] ?? null) : $order['download_expires_at'];
     if ($order['state'] !== 'paid' || !preg_match('/^[a-f0-9]{64}$/D', $token)
-        || !hash_equals($order['token_hash'], hash('sha256', $token))
-        || !is_int($order['download_expires_at']) || $order['download_expires_at'] <= $now
+        || (!$recovery && !hash_equals($order['token_hash'], $hash))
+        || !is_int($expires) || $expires <= $now
         || $order['download_count'] >= BC_DOWNLOAD_LIMIT) {
         bc_fail('This download is unavailable or expired. Contact purchase support with your PayPal receipt.', 403);
     }
@@ -719,10 +791,10 @@ function bc_api(array $config, string $method, string $route, ?array $payload = 
     return bc_http($base . $route, $options);
 }
 
-function bc_success(array $order): never
+function bc_success(array $order, ?string $recoveryToken = null): never
 {
-    $token = $_SESSION['download_token'] ?? '';
+    $token = $recoveryToken ?? $_SESSION['download_token'] ?? '';
     if (!is_string($token)) bc_fail();
     bc_download_eligible($order, $token, time());
-    bc_page('Your complete study bundle is ready', '<p>Your $7 USD payment was verified with PayPal. Download one ZIP containing the illustrated ebook, timeline, Deep Study Guide, and No More Milk advanced theology kit.</p><form action="download.php" method="post"><input type="hidden" name="csrf" value="' . bc_h((string)$_SESSION['csrf']) . '"><input type="hidden" name="token" value="' . bc_h($token) . '"><button type="submit">Download my complete study bundle</button></form><p class="small">Keep this browser session open until your download completes. Access lasts 24 hours with up to 10 download attempts. Save the ZIP to your device and extract it to read the PDFs and open the offline timeline. If you lose access, contact purchase support with your PayPal receipt. No marketing subscription was added.</p>');
+    bc_page('Your complete study bundle is ready', '<p>Your $7 USD payment was verified with PayPal. Download one ZIP containing the illustrated ebook, timeline, Deep Study Guide, and No More Milk advanced theology kit.</p><form action="download.php" method="post"><input type="hidden" name="csrf" value="' . bc_h((string)$_SESSION['csrf']) . '"><input type="hidden" name="token" value="' . bc_h($token) . '"><button type="submit">Download my complete study bundle</button></form><p class="small">Your browser grant lasts up to 24 hours and the order allows up to 10 download attempts. Save and extract the ZIP to read the PDFs and open the offline timeline. No marketing subscription was added.</p><p><a href="recover.php">Recover access using your PayPal receipt</a></p>');
 }

@@ -4,70 +4,71 @@ declare(strict_types=1);
 header('Cache-Control: no-store, max-age=0');
 header('X-Robots-Tag: noindex, nofollow');
 header('X-Content-Type-Options: nosniff');
+header('Referrer-Policy: no-referrer');
 
 require_once __DIR__ . '/unveiled-journey-lib.php';
 
-$token = strtolower(trim((string) ($_GET['token'] ?? '')));
-$confirmedEmail = '';
-$errorMessage = '';
+$token = is_string($_GET['token'] ?? null) ? strtolower(trim($_GET['token'])) : '';
+$errorMessage = 'This confirmation link is invalid or has already been used.';
 
-if (!preg_match('/^[a-f0-9]{64}$/', $token)) {
-    $errorMessage = 'This confirmation link is invalid.';
-} else {
+if (preg_match('/^[a-f0-9]{64}$/', $token)) {
     $tokenHash = hash('sha256', $token);
     try {
-        $matched = pu_journey_with_queue(function (array &$queue) use ($tokenHash, &$confirmedEmail, &$errorMessage): bool {
-            foreach ($queue as &$entry) {
-                if (!is_array($entry)) continue;
-                $storedHash = (string) ($entry['confirmation_hash'] ?? '');
-                if ($storedHash === '' || !hash_equals($storedHash, $tokenHash)) continue;
-                if ((int) ($entry['confirmation_expires_at'] ?? 0) < time()) {
-                    $entry['status'] = 'confirmation_expired';
-                    $entry['last_error'] = 'Confirmation link expired.';
-                    $errorMessage = 'This confirmation link has expired. Please return to the journey page and sign up again.';
-                    return false;
+        $matched = pu_journey_with_state(
+            static function (array $subscribers, array $queue, string $private) use ($tokenHash, &$errorMessage): bool {
+                foreach ($queue as $key => $entry) {
+                    if (!is_array($entry) || ($entry['status'] ?? '') !== 'pending_confirmation') continue;
+                    $storedHash = (string) ($entry['confirmation_hash'] ?? '');
+                    if ($storedHash === '' || !hash_equals($storedHash, $tokenHash)) continue;
+                    if ((int) ($entry['confirmation_expires_at'] ?? 0) < time()) {
+                        $errorMessage = 'This confirmation link has expired. Please return to the journey page and sign up again.';
+                        return false;
+                    }
+
+                    $email = strtolower((string) ($entry['email'] ?? ''));
+                    $index = pu_journey_subscriber_index($subscribers, $email);
+                    if ($index === null) {
+                        $errorMessage = 'This signup is unavailable. Please return to the journey page and sign up again.';
+                        return false;
+                    }
+                    $subscriber = $subscribers[$index];
+                    if (($subscriber['status'] ?? '') === 'unsubscribed'
+                        && (empty($entry['reconsent']) || ($subscriber['journey_status'] ?? '') !== 'pending_confirmation')) {
+                        return false;
+                    }
+
+                    $stamp = gmdate('c');
+                    $complete = (int) ($entry['next_step'] ?? 1) > 8;
+                    $status = $complete ? 'complete' : 'active';
+                    $subscribers[$index]['status'] = 'subscribed';
+                    $subscribers[$index]['journey_status'] = $status;
+                    $subscribers[$index]['journey_confirmed_at'] = $stamp;
+                    $subscribers[$index]['updated_at'] = $stamp;
+                    // A partial write leaves this confirmation available for a safe retry.
+                    pu_journey_save_json($private . '/subscribers.json', $subscribers);
+
+                    $queue[$key] = array_replace($entry, [
+                        'status' => $status,
+                        'confirmed_at' => $stamp,
+                        'confirmation_hash' => '',
+                        'confirmation_expires_at' => null,
+                        'reconsent' => false,
+                        'next_at' => $complete ? null : time(),
+                        'attempts' => 0,
+                        'last_error' => null,
+                    ]);
+                    pu_journey_save_json($private . '/journey-queue.json', $queue);
+                    return true;
                 }
-                $confirmedEmail = strtolower((string) ($entry['email'] ?? ''));
-                $entry['status'] = 'active';
-                $entry['confirmed_at'] = gmdate('c');
-                $entry['confirmation_hash'] = '';
-                $entry['confirmation_expires_at'] = null;
-                $entry['next_step'] = 1;
-                $entry['next_at'] = time();
-                $entry['attempts'] = 0;
-                $entry['last_error'] = null;
-                return true;
+                return false;
             }
-            $errorMessage = 'This confirmation link is invalid or has already been used.';
-            return false;
-        });
+        );
     } catch (Throwable $error) {
         $matched = false;
         $errorMessage = 'Confirmation is temporarily unavailable. Please try the link again shortly.';
     }
 
-    if ($matched && $confirmedEmail !== '') {
-        $private = pu_journey_private_dir();
-        $dataFile = $private . '/subscribers.json';
-        $lock = fopen($private . '/subscribers.lock', 'c');
-        if ($lock !== false && flock($lock, LOCK_EX)) {
-            try {
-                $items = pu_journey_read_json($dataFile);
-                foreach ($items as &$row) {
-                    if (!is_array($row) || strtolower((string) ($row['email'] ?? '')) !== $confirmedEmail) continue;
-                    $row['status'] = 'subscribed';
-                    $row['journey_status'] = 'active';
-                    $row['journey_confirmed_at'] = gmdate('c');
-                    $row['updated_at'] = gmdate('c');
-                    break;
-                }
-                unset($row);
-                pu_journey_write_json($dataFile, $items);
-            } finally {
-                flock($lock, LOCK_UN);
-                fclose($lock);
-            }
-        }
+    if ($matched) {
         header('Location: https://bobsome1.com/unveiled/welcome.html', true, 303);
         exit;
     }

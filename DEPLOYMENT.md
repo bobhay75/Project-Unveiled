@@ -130,12 +130,19 @@ Manual test:
 
 ### End-to-end test
 
-1. Submit `https://bobsome1.com/unveiled/`.
-2. Confirm the email arrives from `letter@bobsome1.com`.
-3. Click the private confirmation link.
-4. Run the cron manually.
-5. Confirm the output reports `1 sent, 0 failed`.
-6. Confirm Day 1 arrives and test the unsubscribe link.
+Run `php tests/unveiled-journey/suppression.php` in a disposable checkout. The fixture gives the Journey a fresh private directory, simulates the canonical host for its routes, and verifies duplicate signup, confirmation, unsubscribe and suppression without sending mail. Test the SMTP relay separately with an authorized test mailbox. Use the documented production cron schedule for live subscriber processing.
+
+An interrupted SMTP acknowledgement holds the affected sequence entry in `delivery_review`. Check the mailbox or relay delivery records before releasing the hold. A definitive SMTP rejection leaves the entry eligible for retry.
+
+## PayPal Sandbox acceptance
+
+Use a dedicated HTTPS staging hostname and document root with cPanel Directory Privacy. Give the staging document root its own private parent, for example `/home/bobsome1/project-unveiled-sandbox/public_html`, so the app's sibling `site-private` paths are isolated. Verify the staging web handler sets `REMOTE_USER` after sign-in. Use the staging hostname for canonical redirects in the staging Apache configuration. Use separate private config, order ledgers, Journey data and an authorized test mailbox in staging. Store the approved bundle ZIP and all configuration outside every public document root.
+
+Configure the authorized PayPal Sandbox seller and buyer and verify the seller's merchant ID before using checkout. With the test buyer, run a USD $7 order through approval, server-side capture, immediate confirmation, delivery email and lost-session recovery. Verify expiration, payment cancellation, provider decline, duplicate capture handling, and the amount, currency and merchant guards. Use synthetic provider fixtures for rejection cases that the sandbox cannot produce from an honest buyer flow.
+
+Use a separate Sandbox invoice for the USD $125 custom service. Approve the fixture brief and scope first, pay the sandbox invoice, then verify the confirmed status, customer and administrator notices, and private script delivery. Check the unpaid state before payment and confirm that it blocks downloads. Test both flows at mobile and desktop sizes.
+
+Keep production checkout in its current mode during acceptance. Verify the public checkout hostname, the configured recipient and the web PHP extensions privately before any production payment configuration change. See [Verified bundle checkout](docs/verified-book-checkout-release.md) and [Message-to-Script orders](docs/message-to-script-orders.md).
 
 The signup endpoint refuses journey signups until the mailing address exists. The cron stops safely when required configuration is missing.
 

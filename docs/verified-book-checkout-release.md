@@ -106,6 +106,18 @@ repository, with owner-only file access (`0600`). Point the server-side
 Verify environment-variable support with the hosting provider; do not expose
 a configuration-dump or `phpinfo()` endpoint to debug it.
 
+Configure the PayPal sandbox on a separate HTTPS hostname with its own
+document root outside the production `public_html`, Directory Privacy
+authentication at the web server, and separate private configuration and
+ledger. Publish the checkout under `/store/checkout/` in that staging root.
+Use staging-specific routing so the production canonical redirect cannot
+send testers to the live host. Set `sandbox_origin` to the staging
+hostname's exact HTTPS origin with no trailing slash. PHP requires Apache's
+`REMOTE_USER` for sandbox requests and refuses sandbox mode on the public
+apex and `www` hostnames. Before opening PayPal, verify that an unauthenticated
+request cannot reach the sandbox checkout. Keep the production configuration
+in live mode or leave automatic checkout disabled.
+
 Required keys are `enabled` (boolean), `mode` (`sandbox` or `live`),
 `client_id`, `client_secret`, `merchant_id`, `private_dir`, `asset_path`,
 `asset_sha256`, `owner_approved_sha256`, and `owner_approved_at`. Use the
@@ -200,8 +212,18 @@ Secure, HttpOnly and SameSite=Lax. The private ledger is capped at 5,000
 records and 10 MiB and uses an exclusive lock plus atomic replacement.
 Unfinished order records expire after seven days, paid records after 180 days;
 cleanup runs when storage is next accessed. Plan owner-controlled private
-cleanup if the site is inactive. Download grants last 24 hours and allow at
-most 10 attempts in the originating browser session.
+cleanup if the site is inactive. Download grants last 24 hours. The order
+allows at most 10 attempts across its original and recovered sessions.
+
+Set `email_delivery_enabled` to true after validating the existing private
+Project Unveiled SMTP setup described in [DEPLOYMENT.md](../DEPLOYMENT.md).
+Sandbox receipt emails go only to the single authorized
+`sandbox_email_recipient`, which must match the buyer email returned by the
+sandbox API. Use a test mailbox you control and keep the sandbox ledger
+isolated from production. If PayPal omits the payer email, or if SMTP becomes
+unavailable, the confirmation page still offers the original download.
+A failed or ambiguous SMTP submission can be retried by the customer from
+the recovery page. Checkout sends only transactional email.
 
 Do not replace an approved bundle while unresolved orders exist. Disable new
 purchases and retain the original ZIP and approval record; reconcile old
@@ -249,18 +271,30 @@ An unexpired interrupted capture also offers an explicitly labelled retry of
 the original payment confirmation, using its original idempotency key. Expired
 orders offer read-only reconciliation only. A timeout or unverified payment
 keeps the original ledger unchanged and links back to the saved checkout;
-it never starts a replacement purchase. A lost browser session still requires
-purchase support with the PayPal receipt.
+it never starts a replacement purchase.
 
-The HTTP suite runs the actual PHP routes against synthetic private bundles
-and a temporary test-only transport, with `curl_exec` disabled. It covers
+When receipt email is enabled, a verified payment sends one transactional
+email to the PayPal-verified buyer address. Its link can be used once within
+seven days. The recipient opens it and explicitly requests access before
+the site checks the original order and capture again. Only a verified
+payment can unlock a new browser-specific download grant. A customer who
+loses the email or whose link expires can request another at
+`/store/checkout/recover.php` using the PayPal transaction number or
+PayPal order ID and the payer email. A known order ID also covers payments
+captured by PayPal before the local record could be updated. Requests are
+limited, give the same reply for eligible and ineligible
+orders, and send only to the address PayPal verifies. The ledger stores
+only capability hashes and relies on PayPal for the buyer email. Contact purchase
+support when the provider supplies no email, the order falls outside retention,
+or the download attempt limit has been reached.
+
+The HTTP suite runs the actual PHP routes against synthetic private bundles,
+temporary test-only PayPal and mail transports, and disabled `curl_exec`. It covers
 refresh, lost capture results, expired orders, refunds, provider failure,
-CSRF/origin/session rejection, private headers, and repeated checks. This does
-not replace configured PayPal sandbox or production-host acceptance.
+CSRF/origin/session rejection, private headers, receipt emails, and link
+recovery. Configured PayPal Sandbox, test-mailbox and production-host acceptance
+require separate verification.
 
-This version is a same-browser digital-bundle checkout, not a customer account
-system, email fulfillment service, subscription platform or automated service
-salesperson. It does not introduce a webhook receiver. Remote payment checks
-before download do not provide a background dispute/refund dashboard. Use
+Checkout uses a verified order and browser-specific download grant. Use
 PayPal as the authoritative payment record and handle disputes, tax obligations,
 refund policy and exceptional delivery requests through owner review.

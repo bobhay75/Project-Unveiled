@@ -1,0 +1,12 @@
+Options -Indexes
+DirectoryIndex index.html
+<Files "api.php">
+  LimitRequestBody 8192
+</Files>
+<Files "core.php">
+  Require all denied
+</Files>
+<IfModule mod_headers.c>
+  Header set Referrer-Policy "no-referrer"
+  Header set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'; connect-src 'self'"
+</IfModule>

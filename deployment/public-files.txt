@@ -92,6 +92,12 @@ living-story/index.html
 living-story/lib.php
 living-story/style.css
 llms.txt
+members/.htaccess
+members/api.php
+members/app.js
+members/core.php
+members/index.html
+members/style.css
 owner/.htaccess
 owner/funnel-servant/.htaccess
 owner/funnel-servant/analytics.php
@@ -131,6 +137,7 @@ questions/questions.css
 questions/what-did-nicaea-decide.html
 questions/who-decided-bible-canon.html
 robots.txt
+services/.htaccess
 services/assets/bobsome1-operations-desk.webp
 services/assets/ozarks-storm-roof.webp
 services/assets/ridge-stage-bluegrass.webp
@@ -138,6 +145,9 @@ services/contact-received.html
 services/contact-submit.php
 services/contact.js
 services/index.html
+services/script-order-lib.php
+services/script-order.js
+services/script-order.php
 services/services.css
 sitemap.xml
 store/checkout/.htaccess
@@ -147,6 +157,9 @@ store/checkout/config.example.php
 store/checkout/download.php
 store/checkout/index.php
 store/checkout/lib.php
+store/checkout/receipt.php
+store/checkout/recover.php
+store/checkout/recovery.js
 store/checkout/return.php
 store/checkout/start.php
 store/index.html
