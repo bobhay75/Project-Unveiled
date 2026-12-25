@@ -4,21 +4,21 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width,initial-scale=1" name="viewport"/>
-<title>Who Hung the Veil Back Up? | Project Unveiled</title>
-<meta content="Jesus tore the barrier open. Project Unveiled follows the evidence through faith, history, power, canon, and the open door—free to read and open to correction." name="description"/>
+<title>Bobsome1 | Web &amp; Media Services and Project Unveiled</title>
+<meta content="Explore Robert J. Hayes’s web design, media and IT work or read Project Unveiled free with its timeline and research library." name="description"/>
 <meta content="Robert J. Hayes" name="author"/>
 <meta content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" name="robots"/>
 <link href="https://bobsome1.com/" rel="canonical"/>
 <meta content="website" property="og:type"/>
-<meta content="Project Unveiled" property="og:site_name"/>
-<meta content="Who Hung the Veil Back Up? | Project Unveiled" property="og:title"/>
-<meta content="Jesus tore the barrier open. Follow the evidence through faith, history, power, canon, and the open door." property="og:description"/>
+<meta content="Bobsome1" property="og:site_name"/>
+<meta content="Bobsome1 | Web &amp; Media Services and Project Unveiled" property="og:title"/>
+<meta content="Explore Robert J. Hayes’s web design, media and IT work or read Project Unveiled free with its timeline and research library." property="og:description"/>
 <meta content="https://bobsome1.com/" property="og:url"/>
 <meta content="https://bobsome1.com/images/project-unveiled-sunrise.webp" property="og:image"/>
 <meta content="Project Unveiled symbolic artwork" property="og:image:alt"/>
 <meta content="summary_large_image" name="twitter:card"/>
-<meta content="Who Hung the Veil Back Up? | Project Unveiled" name="twitter:title"/>
-<meta content="Jesus tore the barrier open. Follow the evidence through faith, history, power, canon, and the open door." name="twitter:description"/>
+<meta content="Bobsome1 | Web &amp; Media Services and Project Unveiled" name="twitter:title"/>
+<meta content="Explore Robert J. Hayes’s web design, media and IT work or read Project Unveiled free with its timeline and research library." name="twitter:description"/>
 <meta content="https://bobsome1.com/images/project-unveiled-sunrise.webp" name="twitter:image"/>
 <meta content="#050403" name="theme-color"/>
 <link href="/sitemap.xml" rel="sitemap" type="application/xml"/>
@@ -64,14 +64,29 @@ button,input{font:inherit}
   text-align:center;font-size:.78rem;font-weight:900;letter-spacing:.09em;text-transform:uppercase;
 }
 .announcement a{text-decoration:none}
-.site-header{
-  position:sticky;top:0;z-index:1000;
-  border-bottom:1px solid var(--line);
-  background:rgba(5,4,3,.94);
-  backdrop-filter:blur(14px);
-}
 .container{width:min(var(--max),calc(100% - 2rem));margin:auto}
-.nav{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.home-head{background:#0b0c0e;border-bottom:1px solid #ffffff24}
+.home-head .container,.home-head nav{display:flex;align-items:center;justify-content:space-between;gap:clamp(.55rem,2.3vw,1.75rem)}
+.home-head nav a{padding:1.1rem 0;color:#eee;font-weight:700;font-size:clamp(.73rem,2vw,.9rem);text-decoration:none}
+.home-head nav a:hover{text-decoration:underline}
+.destinations{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;padding:1.5rem 0}
+.destinations a{
+  display:flex;flex-direction:column;justify-content:center;gap:.6rem;
+  min-height:clamp(12rem,17vw,15rem);padding:clamp(1.2rem,2.5vw,2.2rem);text-decoration:none;
+  background-size:cover;background-position:center;border:1px solid #ffffff38;
+  color:var(--accent);text-shadow:0 2px 6px #000
+}
+.business-path{--accent:#9cddff;background-image:linear-gradient(90deg,#03101eef 5%,#051527b3 60%,#03111e24),url("/services/assets/bobsome1-operations-desk.webp")}
+.reader-path{--accent:var(--gold2);background-image:linear-gradient(90deg,#160d06f5 5%,#170c03b5 60%,#180b002b),url("/book/images/timeline/timeline-01-the-way-begins.webp")}
+.destinations a:is(:hover,:focus-visible){border-color:var(--accent);outline:2px solid var(--accent);outline-offset:2px}
+.destinations span{font-size:.7rem;letter-spacing:.17em;font-weight:800}
+.destinations strong{color:#fff;font:700 clamp(1.55rem,3.15vw,2.8rem)/1.06 Georgia,serif;letter-spacing:-.035em}
+.destinations small{font-weight:700;font-size:clamp(.78rem,1.2vw,.94rem)}
+@media(max-width:720px){
+  .destinations{grid-template-columns:1fr;padding:1rem 0;gap:.7rem}
+  .destinations a{min-height:9rem;gap:.45rem;padding:1rem}
+  .destinations strong{font-size:clamp(1.5rem,7vw,2.15rem)}
+}
 .brand{
   text-decoration:none;font-family:Georgia,"Times New Roman",serif;
   font-size:1.03rem;font-weight:900;letter-spacing:.11em;
@@ -227,8 +242,7 @@ footer{padding:3rem 0;border-top:1px solid var(--line);color:#8f846f;background:
 }
 @media(max-width:680px){
   .announcement{font-size:.66rem}
-  .nav{align-items:flex-start;padding:.75rem 0}
-  .nav-links{justify-content:flex-start}
+  .home-head .brand{font-size:.86rem;letter-spacing:.07em}
   .nav-links a{padding:.5rem .45rem;font-size:.72rem}
   h1{font-size:clamp(3rem,17vw,5rem)}
   .hero{padding:3.7rem 0 3rem}
@@ -237,7 +251,7 @@ footer{padding:3rem 0;border-top:1px solid var(--line);color:#8f846f;background:
   .stats{grid-template-columns:1fr 1fr}
   .reader-panel,.cta{padding:1.45rem}
   .footer-grid{grid-template-columns:1fr}
-  .floating-read{right:.65rem;bottom:.65rem}
+  .floating-read{display:none}
 }
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -324,7 +338,8 @@ body[data-cinematic-theme="project-unveiled"]::after{
   position:fixed;inset:0;z-index:-1;pointer-events:none;content:"";
   background:radial-gradient(520px circle at var(--pointer-x,70%) var(--pointer-y,18%),rgba(215,173,81,.105),transparent 72%)
 }
-.hero{position:relative;isolation:isolate}
+.hero{position:relative;isolation:isolate;padding-top:clamp(2rem,4vw,3.5rem);border-top:1px solid var(--line)}
+.nav-links.book-nav{justify-content:center;padding:.6rem 0}
 .hero::before{
   position:absolute;inset:0;z-index:-2;pointer-events:none;content:"";
   background:
@@ -358,7 +373,7 @@ body[data-cinematic-theme="project-unveiled"]::after{
       "@type": "WebSite",
       "@id": "https://bobsome1.com/#website",
       "url": "https://bobsome1.com/",
-      "name": "Project Unveiled",
+      "name": "Bobsome1.com",
       "publisher": {
         "@id": "https://bobsome1.com/#robert-j-hayes"
       },
@@ -502,7 +517,7 @@ body[data-cinematic-theme="project-unveiled"]::after{
             "@id": "https://bobsome1.com/#website",
             "url": "https://bobsome1.com/",
             "name": "Bobsome1.com",
-            "description": "Read Project Unveiled free online: 13 chapters, historical appendices, a Scripture index, works consulted, research standards, and public corrections.",
+            "description": "Explore Robert J. Hayes’s web design, media and IT work or read Project Unveiled free with its timeline and research library.",
             "inLanguage": "en-US",
             "publisher": {
                 "@id": "https://bobsome1.com/#organization"
@@ -526,17 +541,30 @@ body[data-cinematic-theme="project-unveiled"]::after{
 </head>
 <body data-cinematic-theme="project-unveiled">
 <a class="skip-link" href="#main-content">Skip to main content</a>
-<div class="announcement">
-<a href="/unveiled/?utm_source=bobsome1&amp;utm_medium=website&amp;utm_campaign=unveiled_14_day_sprint&amp;utm_content=announcement" data-pu-event="journey_cta_click">Truth is not afraid of questions · Start the free 7-Day Journey</a>
-</div>
-<header class="site-header">
-<div class="container nav">
-<a class="brand" href="/"><span>PROJECT</span> UNVEILED</a>
-<nav class="nav-links" aria-label="Primary navigation"><a href="/">Home</a><a href="/book/read/">Reader</a><a href="/book/">Book</a><a href="/truth/today.php">Today's Trial</a><a href="/book/timeline.html">Timeline</a><a href="/book/research.html">Research</a><a href="/book/updates.html">Updates</a><a href="/unveiled/">7-Day Journey</a><a href="/services/">Media + IT</a><a href="/store/" data-pu-event="store_click">Store</a><a href="/book/read/support-right-hand.html">Support</a></nav>
-</div>
+<header class="home-head">
+  <div class="container">
+    <a class="brand" href="/">BOBSOME<span>1</span></a>
+    <nav aria-label="Primary navigation">
+      <a href="/services/#work">Portfolio</a>
+      <a href="#more-books">Books</a>
+      <a href="/store/" data-pu-event="store_click">Store</a>
+    </nav>
+  </div>
 </header>
 <main id="main-content">
-<section class="hero">
+<nav class="destinations container" aria-label="Explore Bobsome1">
+  <a href="/services/" class="business-path">
+    <span>BOBSOME1 MEDIA + IT</span>
+    <strong>Web &amp; Media Services</strong>
+    <small>See projects, pricing and examples →</small>
+  </a>
+  <a href="/book/" class="reader-path">
+    <span>BY ROBERT J. HAYES</span>
+    <strong>Project Unveiled</strong>
+    <small>Read the book and explore the timeline →</small>
+  </a>
+</nav>
+<section class="hero" id="project-unveiled">
 <div class="container hero-grid">
 <div>
 <div class="kicker">For the believer who has felt the question—but feared asking it</div>
@@ -562,10 +590,16 @@ body[data-cinematic-theme="project-unveiled"]::after{
 <div class="hero-art">
 <img alt="Project Unveiled — sunrise over an ancient city through a torn crimson veil" decoding="async" fetchpriority="high" height="941" src="/images/project-unveiled-sunrise.webp" width="1672"/>
 </div>
-<p class="art-note">Project Unveiled symbolic artwork by Robert J. Hayes</p>
+<p class="art-note">Project Unveiled symbolic artwork by Robert J. Hayes · <a class="gold" href="#more-books">More books by Bob Hayes ↓</a></p>
 </div>
 </div>
 </section>
+<div class="announcement">
+<a href="/unveiled/?utm_source=bobsome1&amp;utm_medium=website&amp;utm_campaign=unveiled_14_day_sprint&amp;utm_content=announcement" data-pu-event="journey_cta_click">Truth is not afraid of questions · Start the free 7-Day Journey</a>
+</div>
+<nav class="container nav-links book-nav" aria-label="Project Unveiled resources">
+<a href="/book/read/">Reader</a><a href="/truth/today.php">Today's Trial</a><a href="/book/timeline.html">Timeline</a><a href="/book/research.html">Research</a><a href="/book/updates.html">Updates</a><a href="/unveiled/">7-Day Journey</a><a href="/book/read/support-right-hand.html">Support</a>
+</nav>
 <section class="section-dark">
 <div class="container reader-system">
 <div class="reader-panel">
@@ -650,6 +684,18 @@ body[data-cinematic-theme="project-unveiled"]::after{
 <article class="card"><div class="card-number">01</div><h3>Ask, Seek and Knock</h3><p>Honest inquiry is not rebellion. Questions can expose error and strengthen what survives examination.</p></article>
 <article class="card"><div class="card-number">02</div><h3>Test the Shelf</h3><p>A canon, institution, tradition, approved text, or hidden text is not automatically identical to God.</p></article>
 <article class="card"><div class="card-number">03</div><h3>Judge the Fruit</h3><p>Love, mercy, justice, humility, freedom, and faithfulness matter more than wealth, platform, or performance.</p></article>
+</div>
+</div>
+</section>
+<section id="more-books" aria-labelledby="more-books-title">
+<div class="container reader-panel">
+<div class="eyebrow">More by Bob Hayes</div>
+<h2 id="more-books-title">Where does the question take you next?</h2>
+<p>Explore prophecy, health or personal finances. Each book opens separately on Gumroad.</p>
+<div class="hero-actions">
+<a class="button secondary" href="https://bobsomest.gumroad.com/l/oxjkp">The Hidden Plan</a>
+<a class="button secondary" href="https://bobsomest.gumroad.com/l/zacqj">The Enemy Within</a>
+<a class="button secondary" href="https://bobsomest.gumroad.com/l/pkhag">Broke No More</a>
 </div>
 </div>
 </section>
