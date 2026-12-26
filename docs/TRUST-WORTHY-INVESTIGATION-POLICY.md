@@ -24,6 +24,8 @@ Follow admissible evidence wherever it leads. Never manufacture evidence, concea
 13. Preserve failed hypotheses and material contradictory evidence in the audit trail.
 14. Do not stop merely because another fact-checker has issued a verdict. Treat that fact-check as a lead and independently inspect its cited evidence where available.
 15. Do not infer absence from search failure. Report 'not found in searched records' rather than 'does not exist' unless the evidence supports the stronger conclusion.
+16. Connect seemingly unrelated events across evidence sources when a traceable record links them. Check whether the same identifier refers to different records or all reports repeat one account.
+17. Make material deductions inspectable. Cite each premise, name the rule, show intermediate steps and give a concrete test that could overturn the conclusion. Keep competing explanations and unresolved premises visible. Sequence alone cannot establish cause or intent.
 
 ## Output states
 Trust-Worthy may classify individual propositions as:

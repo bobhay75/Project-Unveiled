@@ -47,10 +47,15 @@ function tw_deep_parse_provider_response(array $response, bool $withWeb): array 
         || preg_match('/[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]/', $text) === 1) {
         return ['ok'=>false,'message'=>'The research provider returned no usable analysis.','quota_consumed'=>true];
     }
+    $sources = tw_deep_extract_sources($response);
+    $events = $withWeb ? tw_extract_events($text, $sources) : [];
+    if ($text === '') {
+        return ['ok'=>false,'message'=>'The research stage lacked narrative findings.','quota_consumed'=>true];
+    }
     $usage = is_array($response['usage'] ?? null) ? $response['usage'] : [];
     $details = is_array($usage['output_tokens_details'] ?? null) ? $usage['output_tokens_details'] : [];
     return [
-        'ok'=>true, 'text'=>$text, 'sources'=>tw_deep_extract_sources($response),
+        'ok'=>true, 'text'=>$text, 'sources'=>$sources, 'events'=>$events,
         'response_id'=>tw_ai_safe_response_id($response['id'] ?? null),
         'usage'=>[
             'input_tokens'=>tw_ai_bounded_nonnegative_int($usage['input_tokens'] ?? null),
