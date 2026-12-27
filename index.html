@@ -4,366 +4,208 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width,initial-scale=1" name="viewport"/>
-<title>Bobsome1 | Web &amp; Media Services and Project Unveiled</title>
-<meta content="Explore Robert J. Hayes’s web design, media and IT work or read Project Unveiled free with its timeline and research library." name="description"/>
+<title>Project Unveiled by Robert J. Hayes | Read the Book Free</title>
+<meta content="Who hung the veil back up? Read all 13 chapters of Project Unveiled by Robert J. Hayes for free. Explore the historical timeline and check the sources." name="description"/>
 <meta content="Robert J. Hayes" name="author"/>
 <meta content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" name="robots"/>
 <link href="https://bobsome1.com/" rel="canonical"/>
 <meta content="website" property="og:type"/>
-<meta content="Bobsome1" property="og:site_name"/>
-<meta content="Bobsome1 | Web &amp; Media Services and Project Unveiled" property="og:title"/>
-<meta content="Explore Robert J. Hayes’s web design, media and IT work or read Project Unveiled free with its timeline and research library." property="og:description"/>
+<meta content="Project Unveiled" property="og:site_name"/>
+<meta content="Project Unveiled by Robert J. Hayes | Read the Book Free" property="og:title"/>
+<meta content="Who hung the veil back up? Read all 13 chapters of Project Unveiled by Robert J. Hayes for free. Explore the historical timeline and check the sources." property="og:description"/>
 <meta content="https://bobsome1.com/" property="og:url"/>
 <meta content="https://bobsome1.com/images/project-unveiled-sunrise.webp" property="og:image"/>
-<meta content="Project Unveiled symbolic artwork" property="og:image:alt"/>
+<meta content="Project Unveiled — the torn veil at sunrise" property="og:image:alt"/>
 <meta content="summary_large_image" name="twitter:card"/>
-<meta content="Bobsome1 | Web &amp; Media Services and Project Unveiled" name="twitter:title"/>
-<meta content="Explore Robert J. Hayes’s web design, media and IT work or read Project Unveiled free with its timeline and research library." name="twitter:description"/>
+<meta content="Project Unveiled by Robert J. Hayes | Read the Book Free" name="twitter:title"/>
+<meta content="Who hung the veil back up? Read all 13 chapters of Project Unveiled by Robert J. Hayes for free. Explore the historical timeline and check the sources." name="twitter:description"/>
 <meta content="https://bobsome1.com/images/project-unveiled-sunrise.webp" name="twitter:image"/>
-<meta content="#050403" name="theme-color"/>
+<meta content="#0d0a09" name="theme-color"/>
 <link href="/sitemap.xml" rel="sitemap" type="application/xml"/>
 <style>
-:root{
-  --bg:#050403;
-  --bg2:#0b0906;
-  --panel:#11100d;
-  --panel2:#18130b;
-  --gold:#d7ad51;
-  --gold2:#f4d77c;
-  --cream:#fff3d7;
-  --text:#eee4cf;
-  --muted:#b9ad95;
-  --line:rgba(215,173,81,.34);
-  --shadow:0 24px 70px rgba(0,0,0,.42);
-  --max:1180px;
+:root {
+  color-scheme: dark;
+  --ink: #0d0a09;
+  --paper: #fff6e4;
+  --gold: #f0ca82;
+  --rule: rgb(232 191 127 / 21%);
+  --gutter: clamp(1.25rem, 6vw, 6.25rem);
+  --serif: Georgia, "Times New Roman", serif;
 }
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{
-  margin:0;
-  color:var(--text);
-  background:
-    radial-gradient(circle at 50% -15%,rgba(215,173,81,.20),transparent 34rem),
-    linear-gradient(180deg,#080604,var(--bg) 55%);
-  font-family:Arial,Helvetica,sans-serif;
-  line-height:1.65;
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  color: var(--paper);
+  background: var(--ink);
+  font: 1rem/1.5 Arial, Helvetica, sans-serif;
 }
-img{max-width:100%;display:block}
-a{color:inherit}
-button,input{font:inherit}
-.skip-link{
-  position:fixed;left:1rem;top:-5rem;z-index:9999;
-  padding:.8rem 1rem;background:var(--gold2);color:#111;font-weight:800;
+a { color: inherit; text-decoration: none; }
+a:hover { color: var(--gold); text-decoration: underline; text-underline-offset: .3em; }
+a:focus-visible { outline: 3px solid #ffe2ab; outline-offset: 5px; }
+.skip {
+  position: fixed;
+  top: .75rem;
+  left: .75rem;
+  z-index: 2;
+  transform: translateY(-170%);
+  padding: .75rem 1rem;
+  color: var(--ink);
+  background: var(--paper);
 }
-.skip-link:focus{top:1rem}
-.announcement{
-  position:relative;z-index:1001;
-  padding:.72rem 1rem;
-  border-bottom:1px solid var(--line);
-  color:#16110a;background:linear-gradient(90deg,#b88934,var(--gold2),#b88934);
-  text-align:center;font-size:.78rem;font-weight:900;letter-spacing:.09em;text-transform:uppercase;
+.skip:focus { transform: none; color: var(--ink); }
+.wrap { width: min(100%, 100rem); margin: auto; padding-inline: var(--gutter); }
+header { border-bottom: 1px solid var(--rule); }
+header .wrap, footer .wrap, nav, .brand, .actions, .read {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
 }
-.announcement a{text-decoration:none}
-.container{width:min(var(--max),calc(100% - 2rem));margin:auto}
-.home-head{background:#0b0c0e;border-bottom:1px solid #ffffff24}
-.home-head .container,.home-head nav{display:flex;align-items:center;justify-content:space-between;gap:clamp(.55rem,2.3vw,1.75rem)}
-.home-head nav a{padding:1.1rem 0;color:#eee;font-weight:700;font-size:clamp(.73rem,2vw,.9rem);text-decoration:none}
-.home-head nav a:hover{text-decoration:underline}
-.destinations{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;padding:1.5rem 0}
-.destinations a{
-  display:flex;flex-direction:column;justify-content:center;gap:.6rem;
-  min-height:clamp(12rem,17vw,15rem);padding:clamp(1.2rem,2.5vw,2.2rem);text-decoration:none;
-  background-size:cover;background-position:center;border:1px solid #ffffff38;
-  color:var(--accent);text-shadow:0 2px 6px #000
+header .wrap, footer .wrap { justify-content: space-between; gap: .25rem 1rem; }
+header .wrap { padding-block: clamp(.8rem, 1.4vw, 1.5rem); }
+.brand {
+  gap: .76rem;
+  font: 1.08rem/1.2 var(--serif);
+  text-transform: uppercase;
+  letter-spacing: .13em;
 }
-.business-path{--accent:#9cddff;background-image:linear-gradient(90deg,#03101eef 5%,#051527b3 60%,#03111e24),url("/services/assets/bobsome1-operations-desk.webp")}
-.reader-path{--accent:var(--gold2);background-image:linear-gradient(90deg,#160d06f5 5%,#170c03b5 60%,#180b002b),url("/book/images/timeline/timeline-01-the-way-begins.webp")}
-.destinations a:is(:hover,:focus-visible){border-color:var(--accent);outline:2px solid var(--accent);outline-offset:2px}
-.destinations span{font-size:.7rem;letter-spacing:.17em;font-weight:800}
-.destinations strong{color:#fff;font:700 clamp(1.55rem,3.15vw,2.8rem)/1.06 Georgia,serif;letter-spacing:-.035em}
-.destinations small{font-weight:700;font-size:clamp(.78rem,1.2vw,.94rem)}
-@media(max-width:720px){
-  .destinations{grid-template-columns:1fr;padding:1rem 0;gap:.7rem}
-  .destinations a{min-height:9rem;gap:.45rem;padding:1rem}
-  .destinations strong{font-size:clamp(1.5rem,7vw,2.15rem)}
+.brand svg { width: 2.5rem; height: 2.5rem; color: var(--gold); }
+.brand:hover, .read:hover { text-decoration: none; }
+nav { gap: 0 clamp(1.4rem, 3vw, 3rem); font-size: .92rem; }
+nav a, .bundle { padding-block: .75rem; }
+main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: radial-gradient(ellipse at 38% 50%, #20140e, transparent 67%);
 }
-.brand{
-  text-decoration:none;font-family:Georgia,"Times New Roman",serif;
-  font-size:1.03rem;font-weight:900;letter-spacing:.11em;
+.hero {
+  width: min(100%, 100rem);
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: 42% 58%;
+  align-items: center;
+  padding-block: clamp(2rem, 4vw, 4.5rem);
 }
-.brand span{color:var(--gold2)}
-.nav-links{display:flex;align-items:center;justify-content:flex-end;gap:.25rem;flex-wrap:wrap}
-.nav-links a{
-  padding:.65rem .72rem;border-radius:4px;text-decoration:none;
-  color:var(--muted);font-size:.82rem;font-weight:800;
+.hero-art { grid-column: 2; grid-row: 1; margin-left: -7%; }
+.hero-art img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  mask-image: linear-gradient(to right, transparent, black 25%, black 94%, transparent),
+              linear-gradient(to bottom, transparent, black 6%, black 76%, transparent);
+  mask-composite: intersect;
 }
-.nav-links a:hover,.nav-links a:focus-visible{color:var(--gold2);background:rgba(215,173,81,.09)}
-.nav-links .nav-read{color:#16110a;background:var(--gold2)}
-.nav-links .nav-read:hover,.nav-links .nav-read:focus-visible{color:#16110a;background:#ffe99e}
-main{overflow:hidden}
-.hero{padding:6rem 0 4.5rem}
-.hero-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(320px,.75fr);gap:4rem;align-items:center}
-.kicker,.eyebrow{
-  color:var(--gold2);font-size:.75rem;font-weight:900;letter-spacing:.18em;text-transform:uppercase;
+.intro {
+  grid-area: 1 / 1;
+  margin-right: -10%;
+  padding-left: var(--gutter);
+  position: relative;
 }
-h1,h2,h3{font-family:Georgia,"Times New Roman",serif}
-h1{
-  max-width:900px;margin:.65rem 0 1.25rem;color:var(--cream);
-  font-size:clamp(3.2rem,8vw,6.8rem);line-height:.92;letter-spacing:-.045em;
+.byline {
+  display: flex;
+  align-items: center;
+  gap: .9rem;
+  color: var(--gold);
+  font-size: .76rem;
+  font-weight: 600;
+  letter-spacing: .2em;
+  text-transform: uppercase;
 }
-h1 .gold,h2 .gold{color:var(--gold2)}
-.hero-lead{max-width:760px;margin:0 0 1.6rem;color:#d8ccb4;font-size:clamp(1.05rem,2vw,1.26rem)}
-.hero-trust{max-width:760px;margin:1rem 0 0;color:var(--muted);font-size:.83rem;font-weight:800;letter-spacing:.035em}
-.hero-actions,.cta-actions{display:flex;gap:.8rem;flex-wrap:wrap}
-.button{
-  display:inline-flex;align-items:center;justify-content:center;min-height:50px;
-  padding:.83rem 1.15rem;border:1px solid var(--gold);
-  border-radius:5px;color:#171108;background:linear-gradient(180deg,#f7db86,#c9973d);
-  text-decoration:none;font-size:.82rem;font-weight:900;letter-spacing:.05em;text-transform:uppercase;
-  box-shadow:0 10px 26px rgba(215,173,81,.16);
+.byline::before { content: ""; width: 2.6rem; height: 1px; background: currentColor; }
+h1 {
+  margin: 1.35rem 0;
+  font: 400 clamp(3.25rem, 6.55vw, 6.6rem)/.99 var(--serif);
+  letter-spacing: -.045em;
+  text-wrap: balance;
 }
-.button:hover,.button:focus-visible{transform:translateY(-1px);filter:brightness(1.06)}
-.button.secondary{color:var(--cream);background:rgba(215,173,81,.04);box-shadow:none}
-.button.ghost{border-color:rgba(255,255,255,.18);color:var(--muted);background:transparent;box-shadow:none}
-.hero-art{
-  position:relative;padding:12px;border:1px solid var(--line);background:#090704;box-shadow:var(--shadow);display:flex;align-items:center;justify-content:center;
+h1 em { display: block; color: var(--gold); }
+.hook {
+  margin: 0;
+  color: #e5d9c9;
+  font: clamp(1.2rem, 1.6vw, 1.6rem)/1.45 var(--serif);
+  max-width: 20em;
+  text-wrap: pretty;
 }
-.hero-art::before{
-  position:absolute;inset:12px;border:1px solid rgba(244,215,124,.28);content:"";pointer-events:none;
+.actions { margin-top: 2rem; gap: .6rem clamp(1.25rem, 2.2vw, 2.1rem); }
+.read, .bundle { font-size: .96rem; font-weight: 600; }
+.read {
+  justify-content: center;
+  gap: 1rem;
+  padding: 1.06rem 1.45rem;
+  border: 1px solid #ffe7b3;
+  border-radius: .28rem;
+  color: #241506;
+  background: linear-gradient(115deg, #ffe3a3, #eab868);
+  box-shadow: 0 .3rem 2rem rgb(221 148 54 / 12%);
 }
-.hero-art img{width:100%;height:auto;max-height:760px;object-fit:contain;object-position:center;margin:auto;filter:contrast(1.06) saturate(.9)}
-.art-note{margin:.7rem 0 0;color:#8f846f;font-size:.73rem;text-align:center}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;margin-top:2.4rem;border:1px solid var(--line);background:var(--line)}
-.stat{padding:1.25rem;background:rgba(9,7,4,.96)}
-.stat strong{display:block;color:var(--gold2);font:900 2rem/1 Georgia,"Times New Roman",serif}
-.stat span{display:block;margin-top:.45rem;color:var(--muted);font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
-section{padding:5rem 0}
-.section-dark{border-top:1px solid rgba(215,173,81,.12);border-bottom:1px solid rgba(215,173,81,.12);background:rgba(0,0,0,.19)}
-.section-heading{max-width:820px;margin-bottom:2rem}
-.section-heading h2{margin:.45rem 0 .75rem;color:var(--cream);font-size:clamp(2.1rem,5vw,4rem);line-height:1}
-.section-heading p{margin:0;color:var(--muted);font-size:1.02rem}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
-.card{
-  position:relative;padding:1.45rem;border:1px solid var(--line);
-  background:linear-gradient(145deg,rgba(215,173,81,.07),transparent 48%),var(--panel);
-  box-shadow:0 16px 44px rgba(0,0,0,.22);
+.read:hover { color: #160e06; background: #ffe3a3; }
+.bundle { color: var(--gold); text-decoration: underline; text-underline-offset: .38em; text-decoration-thickness: 1px; }
+.bundle:hover { color: var(--paper); }
+.motto {
+  margin: 0 auto clamp(2rem, 4vw, 4rem);
+  padding: 0 var(--gutter);
+  display: flex;
+  align-items: center;
+  gap: clamp(1rem, 2.5vw, 2.5rem);
+  font: italic clamp(1.45rem, 2.2vw, 2.25rem)/1.28 var(--serif);
+  text-align: center;
+  text-wrap: balance;
 }
-.card-number,.status{
-  color:var(--gold);font-size:.7rem;font-weight:900;letter-spacing:.16em;text-transform:uppercase;
+.motto em { color: var(--gold); white-space: nowrap; }
+.motto::before, .motto::after {
+  content: "";
+  width: clamp(3rem, 11vw, 11rem);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #996b3a);
 }
-.card h3{margin:.55rem 0 .65rem;color:var(--cream);font-size:1.35rem;line-height:1.17}
-.card p{margin:0;color:var(--muted);font-size:.94rem}
-.card-link{display:block;margin-top:1rem;color:var(--gold2);font-size:.79rem;font-weight:900;text-decoration:none;text-transform:uppercase;letter-spacing:.06em}
-.card-link::after{content:" →"}
-.reader-system{
-  display:grid;grid-template-columns:minmax(0,1.2fr) minmax(280px,.8fr);gap:1rem;
+.motto::after { transform: rotate(180deg); }
+footer { border-top: 1px solid var(--rule); color: #bfafa1; }
+footer .wrap { padding-block: 1.25rem; }
+footer .wrap, footer nav { font-size: .85rem; }
+footer nav { gap: 0 clamp(1rem, 2vw, 2rem); }
+@media (max-width: 72rem) {
+  :root { --gutter: 4vw; }
+  .actions { gap: .6rem 1.25rem; }
+  .read, .bundle { font-size: .9rem; }
+  .read { padding: .9rem 1.1rem; gap: .75rem; }
 }
-.reader-panel{
-  padding:2rem;border:1px solid var(--gold);background:
-  radial-gradient(circle at 90% 0,rgba(215,173,81,.20),transparent 22rem),var(--panel);
-  box-shadow:var(--shadow);
+@media (max-width: 58rem) {
+  :root { --gutter: 1.25rem; }
+  .hero { grid-template-columns: 1fr; padding-block: .8rem 2rem; }
+  .hero-art { grid-column: 1; width: min(100%, 38rem); margin: 0 auto; }
+  .hero-art img {
+    mask-image: linear-gradient(to right, transparent, black 9%, black 91%, transparent),
+                linear-gradient(to bottom, transparent, black 5%, black 73%, transparent);
+  }
+  .intro { grid-row: 2; margin: .3rem auto 0; padding-inline: var(--gutter); text-align: center; }
+  .byline, .actions, nav { justify-content: center; }
+  .byline { font-size: .68rem; letter-spacing: .17em; }
+  .byline::after { content: ""; width: 2.6rem; height: 1px; background: currentColor; }
+  h1 { font-size: clamp(2.8rem, 12vw, 4.75rem); margin-block: .85rem 1rem; }
+  .hook { margin-inline: auto; font-size: 1.17rem; text-wrap: balance; }
+  .actions { margin-block-start: 1.4rem; }
+  footer .wrap { flex-direction: column-reverse; justify-content: center; padding-block: .9rem 1.35rem; }
 }
-.reader-panel h2{margin:.45rem 0 .8rem;color:var(--cream);font-size:clamp(2rem,4vw,3.3rem);line-height:1.02}
-.reader-panel p{color:var(--muted)}
-.feature-list{display:grid;gap:.75rem}
-.feature{
-  padding:1rem;border-left:3px solid var(--gold);background:rgba(215,173,81,.05)
+@media (max-width: 40rem) {
+  header .wrap { justify-content: center; padding-block: .8rem 0; gap: 0; }
+  .brand { font-size: .95rem; gap: .62rem; }
+  .brand svg { width: 2rem; height: 2rem; }
+  header nav { width: 100%; gap: 0 1.7rem; font-size: .86rem; }
+  .hero { padding-block: 0 1.2rem; }
+  .hero-art img { mask-image: linear-gradient(to bottom, black 70%, transparent); }
+  .intro { margin-top: .1rem; }
+  .actions { flex-direction: column; gap: .25rem; }
+  .read { width: min(100%, 20rem); padding-block: 1rem; font-size: 1rem; }
+  .motto { padding-top: 1.5rem; border-top: 1px solid var(--rule); }
+  .motto::before, .motto::after { display: none; }
+  footer nav { column-gap: 1.25rem; }
 }
-.feature strong{display:block;color:var(--cream)}
-.feature span{color:var(--muted);font-size:.9rem}
-.quote{
-  margin:0;padding:2rem;border:1px solid var(--line);background:var(--panel);
-  color:var(--cream);font:700 clamp(1.4rem,3vw,2.2rem)/1.35 Georgia,"Times New Roman",serif;
-}
-.quote cite{display:block;margin-top:1rem;color:var(--gold);font:800 .78rem/1 Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase}
-.cta{
-  padding:3rem;border:1px solid var(--gold);background:
-    radial-gradient(circle at 10% 20%,rgba(215,173,81,.18),transparent 22rem),
-    linear-gradient(135deg,#171109,#090704);
-  box-shadow:var(--shadow);
-}
-.cta h2{margin:.4rem 0 .8rem;color:var(--cream);font-size:clamp(2.1rem,5vw,4rem);line-height:1}
-.cta p{max-width:780px;color:var(--muted)}
-.chapter-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
-.chapter-card{
-  display:grid;grid-template-columns:54px 1fr;gap:1rem;padding:1.25rem;
-  border:1px solid var(--line);background:var(--panel);text-decoration:none;
-}
-.chapter-card:hover,.chapter-card:focus-visible{border-color:var(--gold2);background:#17130d}
-.chapter-num{
-  display:grid;width:50px;height:50px;place-items:center;border:1px solid var(--gold);
-  border-radius:50%;color:var(--gold2);font:900 1rem Georgia,"Times New Roman",serif;
-}
-.chapter-card h3{margin:0 0 .42rem;color:var(--cream);font-size:1.16rem;line-height:1.2}
-.chapter-card p{margin:0;color:var(--muted);font-size:.88rem}
-.chapter-card .read-label{display:block;margin-top:.75rem;color:var(--gold2);font-size:.7rem;font-weight:900;letter-spacing:.09em;text-transform:uppercase}
-.back-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
-.back-card{
-  display:block;padding:1.25rem;border:1px solid var(--line);background:var(--panel);text-decoration:none
-}
-.back-card:hover,.back-card:focus-visible{border-color:var(--gold2)}
-.back-card h3{margin:.4rem 0;color:var(--cream);font-size:1.2rem}
-.back-card p{margin:0;color:var(--muted);font-size:.88rem}
-.search-wrap{
-  display:flex;gap:.75rem;align-items:center;margin:1.4rem 0 2rem;padding:1rem;
-  border:1px solid var(--line);background:var(--panel)
-}
-.search-wrap label{color:var(--gold2);font-size:.72rem;font-weight:900;letter-spacing:.1em;text-transform:uppercase}
-.search-wrap input{
-  width:100%;padding:.85rem 1rem;border:1px solid rgba(255,255,255,.15);
-  border-radius:4px;color:var(--cream);background:#080604;outline:none
-}
-.search-wrap input:focus{border-color:var(--gold)}
-.edition{
-  margin-top:2rem;padding:1.25rem;border-left:4px solid var(--gold);
-  background:rgba(215,173,81,.06);color:#d9ceb8
-}
-.edition strong{color:var(--cream)}
-footer{padding:3rem 0;border-top:1px solid var(--line);color:#8f846f;background:#030302}
-.footer-grid{display:grid;grid-template-columns:1fr auto;gap:2rem;align-items:end}
-.footer-title{color:var(--cream);font:900 1.2rem Georgia,"Times New Roman",serif}
-.footer-links{display:flex;gap:.8rem;flex-wrap:wrap}
-.footer-links a{color:var(--muted);font-size:.82rem}
-.floating-read{
-  position:fixed;right:1rem;bottom:1rem;z-index:999;
-  display:inline-flex;align-items:center;gap:.55rem;padding:.8rem 1rem;
-  border:1px solid #f3d47d;border-radius:999px;
-  color:#171108;background:linear-gradient(180deg,#ffe69a,#c9973d);
-  box-shadow:0 16px 44px rgba(0,0,0,.45);
-  text-decoration:none;font-size:.72rem;font-weight:900;letter-spacing:.07em;text-transform:uppercase
-}
-.floating-read::before{content:"▶";font-size:.68rem}
-@media(max-width:900px){
-  .hero{padding-top:4rem}
-  .hero-grid,.reader-system{grid-template-columns:1fr}
-  .hero-art{max-width:620px}
-  .stats{grid-template-columns:repeat(2,1fr)}
-  .grid,.back-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-}
-@media(max-width:680px){
-  .announcement{font-size:.66rem}
-  .home-head .brand{font-size:.86rem;letter-spacing:.07em}
-  .nav-links a{padding:.5rem .45rem;font-size:.72rem}
-  h1{font-size:clamp(3rem,17vw,5rem)}
-  .hero{padding:3.7rem 0 3rem}
-  section{padding:3.8rem 0}
-  .grid,.back-grid,.chapter-grid{grid-template-columns:1fr}
-  .stats{grid-template-columns:1fr 1fr}
-  .reader-panel,.cta{padding:1.45rem}
-  .footer-grid{grid-template-columns:1fr}
-  .floating-read{display:none}
-}
-@media(prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  *,*::before,*::after{transition:none!important}
-}
-
-.timeline-button{
-  color:#171108;
-  background:linear-gradient(135deg,#fff0aa,#d7ad51 58%,#9a6d25);
-  box-shadow:0 10px 34px rgba(215,173,81,.26),inset 0 1px 0 rgba(255,255,255,.36);
-}
-.timeline-feature{
-  position:relative;
-  overflow:hidden;
-  border-top:1px solid var(--line);
-  border-bottom:1px solid var(--line);
-  background:
-    radial-gradient(circle at 78% 35%,rgba(215,173,81,.18),transparent 29rem),
-    linear-gradient(135deg,#080604,#151007 56%,#050403);
-}
-.timeline-feature::before{
-  position:absolute;inset:0;pointer-events:none;content:"";
-  background:repeating-linear-gradient(90deg,transparent 0,transparent 89px,rgba(215,173,81,.035) 90px);
-}
-.timeline-grid{
-  position:relative;
-  display:grid;
-  grid-template-columns:minmax(0,.9fr) minmax(360px,1.1fr);
-  gap:4rem;
-  align-items:center;
-}
-.timeline-copy h2{
-  margin:.45rem 0 .9rem;
-  color:var(--cream);
-  font-size:clamp(2.5rem,6vw,5.25rem);
-  line-height:.96;
-}
-.timeline-copy>p{margin:0 0 1.4rem;color:var(--muted);font-size:1.04rem}
-.timeline-list{display:grid;gap:.65rem;margin:1.4rem 0 1.6rem}
-.timeline-list div{
-  display:grid;grid-template-columns:48px 1fr;align-items:center;gap:.8rem;
-  padding:.78rem .9rem;border-left:3px solid var(--gold);background:rgba(215,173,81,.055)
-}
-.timeline-list strong{
-  display:grid;width:42px;height:42px;place-items:center;border:1px solid var(--gold);
-  border-radius:50%;color:var(--gold2);font:900 .92rem Georgia,"Times New Roman",serif
-}
-.timeline-list span{color:var(--cream);font-size:.9rem;font-weight:800}
-.timeline-preview{
-  position:relative;display:block;padding:1rem;border:1px solid var(--gold);
-  background:#050403;box-shadow:var(--shadow);text-decoration:none
-}
-.timeline-preview img{width:100%;aspect-ratio:16/10;object-fit:cover}
-.timeline-preview span{
-  position:absolute;right:1.1rem;bottom:1.1rem;left:1.1rem;padding:.75rem .85rem;
-  border:1px solid rgba(215,173,81,.42);color:var(--cream);background:rgba(5,4,3,.86);
-  text-align:center;font-size:.66rem;font-weight:900;letter-spacing:.12em;backdrop-filter:blur(10px)
-}
-#book-system .grid{grid-template-columns:repeat(4,minmax(0,1fr))}
-@media(max-width:1050px){
-  #book-system .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-}
-@media(max-width:900px){
-  .timeline-grid{grid-template-columns:1fr}
-  .timeline-preview{max-width:680px}
-}
-@media(max-width:680px){
-  #book-system .grid{grid-template-columns:1fr}
-}
-
-
-@media(max-width:680px){
-  .hero-art img{max-height:none}
-}
-
-/* Progressive cinematic layer: storytelling without blocking reading or navigation. */
-.cinematic-progress{
-  position:fixed;inset:0 0 auto;z-index:3000;height:3px;pointer-events:none;
-  background:linear-gradient(90deg,#9a6d25,var(--gold2),#fff3c4);
-  box-shadow:0 0 18px rgba(244,215,124,.45);
-  transform:scaleX(var(--page-progress,0));transform-origin:0 50%
-}
-body[data-cinematic-theme="project-unveiled"]::after{
-  position:fixed;inset:0;z-index:-1;pointer-events:none;content:"";
-  background:radial-gradient(520px circle at var(--pointer-x,70%) var(--pointer-y,18%),rgba(215,173,81,.105),transparent 72%)
-}
-.hero{position:relative;isolation:isolate;padding-top:clamp(2rem,4vw,3.5rem);border-top:1px solid var(--line)}
-.nav-links.book-nav{justify-content:center;padding:.6rem 0}
-.hero::before{
-  position:absolute;inset:0;z-index:-2;pointer-events:none;content:"";
-  background:
-    linear-gradient(rgba(215,173,81,.026) 1px,transparent 1px),
-    linear-gradient(90deg,rgba(215,173,81,.026) 1px,transparent 1px);
-  background-size:72px 72px;mask-image:linear-gradient(to bottom,#000,transparent 92%)
-}
-.cinematic-canvas{position:absolute;inset:0;z-index:-1;width:100%;height:100%;pointer-events:none;opacity:.52}
-.cinematic-ready .hero-art{transform:translate3d(var(--hero-x,0),var(--hero-pointer-y,0),0);transition:transform .35s ease-out}
-.cinematic-ready .cinematic-reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease var(--reveal-delay,0ms),transform .7s cubic-bezier(.2,.75,.25,1) var(--reveal-delay,0ms)}
-.cinematic-ready .cinematic-reveal.is-visible{opacity:1;transform:none}
-.card,.chapter-card,.timeline-preview{transition:border-color .22s ease,background-color .22s ease,transform .22s ease,box-shadow .22s ease}
-.card:hover,.chapter-card:hover,.timeline-preview:hover{transform:translateY(-4px);box-shadow:0 24px 64px rgba(0,0,0,.34)}
-@media(max-width:700px),(prefers-reduced-data:reduce){
-  body[data-cinematic-theme="project-unveiled"]::after{display:none}
-  .cinematic-canvas{opacity:.24}
-}
-@media(prefers-reduced-motion:reduce){
-  .cinematic-progress{display:none}
-  .cinematic-canvas{display:none}
-  .cinematic-ready .hero-art,.cinematic-ready .cinematic-reveal,.cinematic-ready .cinematic-reveal.is-visible{opacity:1;transform:none;transition:none}
-  .card:hover,.chapter-card:hover,.timeline-preview:hover{transform:none}
-}
-
 </style>
 <script type="application/ld+json">
 {
@@ -373,12 +215,16 @@ body[data-cinematic-theme="project-unveiled"]::after{
       "@type": "WebSite",
       "@id": "https://bobsome1.com/#website",
       "url": "https://bobsome1.com/",
-      "name": "Bobsome1.com",
+      "name": "Project Unveiled",
+      "alternateName": "Bobsome1.com",
+      "about": {
+        "@id": "https://bobsome1.com/book/#project-unveiled"
+      },
       "publisher": {
         "@id": "https://bobsome1.com/#robert-j-hayes"
       },
       "inLanguage": "en-US",
-      "dateModified": "2026-07-20"
+      "dateModified": "2026-12-26"
     },
     {
       "@type": "Person",
@@ -506,307 +352,78 @@ body[data-cinematic-theme="project-unveiled"]::after{
   ]
 }
 </script>
-
-<!-- PROJECT-UNVEILED-STRUCTURED-DATA-START -->
-<script type="application/ld+json">
-{
-    "@context": "https://schema.org",
-    "@graph": [
-        {
-            "@type": "WebSite",
-            "@id": "https://bobsome1.com/#website",
-            "url": "https://bobsome1.com/",
-            "name": "Bobsome1.com",
-            "description": "Explore Robert J. Hayes’s web design, media and IT work or read Project Unveiled free with its timeline and research library.",
-            "inLanguage": "en-US",
-            "publisher": {
-                "@id": "https://bobsome1.com/#organization"
-            }
-        },
-        {
-            "@type": "Organization",
-            "@id": "https://bobsome1.com/#organization",
-            "name": "Bobsome1.com",
-            "url": "https://bobsome1.com/"
-        }
-    ]
-}
-</script>
-<!-- PROJECT-UNVEILED-STRUCTURED-DATA-END -->
-
-<style id="project-unveiled-traffic-layer-styles">
-/* PROJECT-UNVEILED-TRAFFIC-DONATION-LAYER */
-.pu-support-footer{max-width:1100px;margin:18px auto 0;padding:14px 18px;border-top:1px solid rgba(215,173,81,.4);display:flex;gap:12px;justify-content:center;align-items:center;flex-wrap:wrap;font-family:Arial,sans-serif;font-size:14px}.pu-support-footer a{color:#f3d47d;text-decoration:underline;text-underline-offset:3px}.pu-support-footer span{color:#8d7b55}.pu-final-support-cta,.pu-reader-support-cta{max-width:980px;margin:34px auto;padding:26px;border:1px solid #d7ad51;background:linear-gradient(135deg,#15110b,#080706);color:#f4ead2;text-align:center;box-shadow:0 18px 55px rgba(0,0,0,.35)}.pu-final-support-cta h2,.pu-reader-support-cta h2{margin:.2rem 0 .7rem;color:#f3d47d;font-family:Georgia,"Times New Roman",serif}.pu-final-support-cta p,.pu-reader-support-cta p{max-width:760px;margin:.6rem auto}.pu-conversion-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:18px}.pu-conversion-actions a{display:inline-flex;align-items:center;justify-content:center;padding:12px 18px;border:1px solid #d7ad51;background:#d7ad51;color:#090806!important;font-weight:800;text-decoration:none!important}.pu-conversion-actions a.secondary{background:transparent;color:#f3d47d!important}.pu-support-legal{font-size:13px;color:#bdb49f}.pu-support-float{position:fixed;right:15px;bottom:76px;z-index:9998;padding:10px 14px;border:1px solid #d7ad51;border-radius:999px;background:rgba(8,7,6,.95);color:#f3d47d!important;text-decoration:none!important;font:700 13px Arial,sans-serif;box-shadow:0 8px 28px rgba(0,0,0,.5)}@media(max-width:650px){.pu-final-support-cta,.pu-reader-support-cta{margin:24px 14px;padding:21px 16px}.pu-support-float{right:10px;bottom:68px;padding:9px 12px}}
-</style>
 </head>
-<body data-cinematic-theme="project-unveiled">
-<a class="skip-link" href="#main-content">Skip to main content</a>
-<header class="home-head">
-  <div class="container">
-    <a class="brand" href="/">BOBSOME<span>1</span></a>
-    <nav aria-label="Primary navigation">
-      <a href="/services/#work">Portfolio</a>
-      <a href="#more-books">Books</a>
-      <a href="/store/" data-pu-event="store_click">Store</a>
+<body>
+<a class="skip" href="#main-content">Skip to the book</a>
+<header>
+  <div class="wrap">
+    <a class="brand" href="/">
+      <svg aria-hidden="true" viewBox="0 0 44 40" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M22 36C18 32 12 30 2 30V13l4 1m16 22c4-4 10-6 20-6V13l-4 1"/>
+        <path d="M22 34C18 29 13 27 6 26V9c7 1 12 4 16 10 4-6 9-9 16-10v17c-7 1-12 3-16 8Zm0-15v15M22 2v9m-7-7 3 7m11-7-3 7"/>
+      </svg>
+      Project Unveiled
+    </a>
+    <nav aria-label="Explore the book">
+      <a href="/book/read/">Chapters</a>
+      <a href="/book/timeline.html">Timeline</a>
+      <a href="/book/research.html">Research</a>
     </nav>
   </div>
 </header>
 <main id="main-content">
-<nav class="destinations container" aria-label="Explore Bobsome1">
-  <a href="/services/" class="business-path">
-    <span>BOBSOME1 MEDIA + IT</span>
-    <strong>Web &amp; Media Services</strong>
-    <small>See projects, pricing and examples →</small>
-  </a>
-  <a href="/book/" class="reader-path">
-    <span>BY ROBERT J. HAYES</span>
-    <strong>Project Unveiled</strong>
-    <small>Read the book and explore the timeline →</small>
-  </a>
-</nav>
-<section class="hero" id="project-unveiled">
-<div class="container hero-grid">
-<div>
-<div class="kicker">For the believer who has felt the question—but feared asking it</div>
-<h1>Who Hung the <span class="gold">Veil Back Up?</span></h1>
-<p class="hero-lead">
-          Jesus tore the barrier open. So why do fear, performance, and inherited certainty
-          still keep people standing outside? Project Unveiled follows the evidence—and ends at an open door.
-        </p>
-<div class="hero-actions">
-<a class="button" href="/unveiled/?utm_source=bobsome1&amp;utm_medium=website&amp;utm_campaign=unveiled_14_day_sprint&amp;utm_content=homepage_hero" data-pu-event="journey_cta_click">Start the Free 7-Day Journey</a>
-<a class="button secondary" href="/book/read/chapter-01.html#start-reading">Begin the 7-Minute Investigation</a>
-<a class="button ghost" href="/book/research.html">Show Me the Evidence</a>
-</div>
-<p class="hero-trust">Free to read. Sources visible. Corrections public. Jesus is not being removed—He is the measure.</p>
-<div aria-label="Project Unveiled reader statistics" class="stats">
-<div class="stat"><strong>13</strong><span>Complete Chapters</span></div>
-<div class="stat"><strong>5</strong><span>Research Appendices</span></div>
-<div class="stat"><strong>22</strong><span>Works Consulted</span></div>
-<div class="stat"><strong>Free</strong><span>Public Edition</span></div>
-</div>
-</div>
-<div>
-<div class="hero-art">
-<img alt="Project Unveiled — sunrise over an ancient city through a torn crimson veil" decoding="async" fetchpriority="high" height="941" src="/images/project-unveiled-sunrise.webp" width="1672"/>
-</div>
-<p class="art-note">Project Unveiled symbolic artwork by Robert J. Hayes · <a class="gold" href="#more-books">More books by Bob Hayes ↓</a></p>
-</div>
-</div>
-</section>
-<div class="announcement">
-<a href="/unveiled/?utm_source=bobsome1&amp;utm_medium=website&amp;utm_campaign=unveiled_14_day_sprint&amp;utm_content=announcement" data-pu-event="journey_cta_click">Truth is not afraid of questions · Start the free 7-Day Journey</a>
-</div>
-<nav class="container nav-links book-nav" aria-label="Project Unveiled resources">
-<a href="/book/read/">Reader</a><a href="/truth/today.php">Today's Trial</a><a href="/book/timeline.html">Timeline</a><a href="/book/research.html">Research</a><a href="/book/updates.html">Updates</a><a href="/unveiled/">7-Day Journey</a><a href="/book/read/support-right-hand.html">Support</a>
-</nav>
-<section class="section-dark">
-<div class="container reader-system">
-<div class="reader-panel">
-<div class="eyebrow">The Complete Reader System Is Live</div>
-<h2>Not a landing page. <span class="gold">A complete public book.</span></h2>
-<p>
-          Visitors can move directly from Chapter One through Chapter Thirteen, continue into the
-          ministry and author pages, inspect five appendices, review the Scripture index, and open
-          the works consulted. Every major page is linked directly for people and search engines.
-        </p>
-<div class="hero-actions">
-<a class="button" href="/book/read/">View the Full Table of Contents</a>
-<a class="button secondary" href="/book/read/appendix-e.html">Review the Sources</a>
-</div>
-</div>
-<div class="feature-list">
-<div class="feature"><strong>Complete chapter chain</strong><span>Thirteen chapters with previous and next navigation.</span></div>
-<div class="feature"><strong>Interactive historical timeline</strong><span>Ten visual milestones connect the first-century Way, Rome, Nicaea, canon history, and Nag Hammadi.</span></div>
-<div class="feature"><strong>Reference accountability</strong><span>Scripture index, noncanonical text references, and works consulted.</span></div>
-<div class="feature"><strong>Public correction path</strong><span>Readers can submit evidence, stronger sources, and factual corrections.</span></div>
-</div>
-</div>
-</section>
-<section class="timeline-feature" id="timeline">
-<div class="container timeline-grid">
-<div class="timeline-copy">
-<div class="eyebrow">Interactive Historical Experience</div>
-<h2>History Moves. <span class="gold">Step Through It.</span></h2>
-<p>
-          Explore ten visual milestones from the first-century Way through Roman persecution,
-          the Edict of Milan, Nicaea, the destruction of Arius's writings, Athanasius's
-          Thirty-Ninth Festal Letter, state-backed Nicene orthodoxy, and the 1945 Nag Hammadi discovery.
-        </p>
-<div aria-label="Timeline features" class="timeline-list">
-<div><strong>10</strong><span>Interactive historical events</span></div>
-<div><strong>10</strong><span>Original generated cinematic scenes</span></div>
-<div><strong>1</strong><span>Connected source and appendix system</span></div>
-</div>
-<div class="hero-actions">
-<a class="button" href="/book/timeline.html">Enter the Interactive Timeline</a>
-<a class="button secondary" href="/book/read/appendix-c.html">Read Appendix C</a>
-</div>
-</div>
-<a aria-label="Open the Project Unveiled interactive historical timeline" class="timeline-preview" href="/book/timeline.html">
-<img alt="Generated cinematic reconstruction of bishops gathered at the Council of Nicaea" decoding="async" height="900" loading="lazy" src="/book/images/timeline/timeline-06-council-of-nicea.webp" width="1600"/>
-<span>HISTORY MOVES · TEN VISUAL MILESTONES</span>
-</a>
-</div>
-</section>
-<section class="section-dark" id="living-story">
-<div class="container">
-<div class="section-heading"><div class="eyebrow">Project Unveiled · The Living Story</div><h2>Step inside. <span class="gold">Choose your next question.</span></h2><p>Follow three illustrated investigations through the Way, empire, and the manuscript trail. Each imaginative scene keeps the book and its reading context within reach.</p></div>
-<div class="hero-actions"><a class="button" href="/living-story/">Enter the Living Story sample</a><a class="button secondary" href="/book/research.html">Inspect the research standards</a></div>
-</div>
-</section>
-<section class="section-dark" id="question-files">
-<div class="container">
-<div class="section-heading">
-<div class="eyebrow">Start With the Question People Actually Ask</div>
-<h2>Open the <span class="gold">Evidence Files.</span></h2>
-<p>Short, searchable investigations separate the surviving record from interpretation and open questions—then connect you to the full book.</p>
-</div>
-<div class="grid">
-<article class="card"><div class="status">Question File 01</div><h3>What Did Nicaea Actually Decide?</h3><p>The creed, Arius, Easter, discipline, imperial power—and the Bible claim the council record does not support.</p><a class="card-link" href="/questions/what-did-nicaea-decide.html">Open the Nicaea File</a></article>
-<article class="card"><div class="status">Question File 02</div><h3>Who Decided Which Books Belong in the Bible?</h3><p>Follow the shelf through circulation, disputed books, Athanasius, regional councils, and differing traditions.</p><a class="card-link" href="/questions/who-decided-bible-canon.html">Open the Canon File</a></article>
-<article class="card"><div class="status">Evidence Desks</div><h3>Read the Claim Labels Inside the Book</h3><p>Chapters Three, Four, and Eleven now identify documented record, Project interpretation, disputed inference, and open questions.</p><a class="card-link" href="/book/read/chapter-03.html#chapter-three-evidence-title">Enter the Evidence Desk</a></article>
-</div>
-</div>
-</section>
-<section id="mission">
-<div class="container">
-<div class="section-heading">
-<div class="eyebrow">Mission Statement</div>
-<h2>Truth Is Not Afraid <span class="gold">of Questions.</span></h2>
-<p>
-          Bobsome1.com exists to pursue truth without fear, test claims honestly, separate fact
-          from speculation, and help tear the veil between inherited assumptions and what can
-          actually be supported.
-        </p>
-</div>
-<div class="grid">
-<article class="card"><div class="card-number">01</div><h3>Ask, Seek and Knock</h3><p>Honest inquiry is not rebellion. Questions can expose error and strengthen what survives examination.</p></article>
-<article class="card"><div class="card-number">02</div><h3>Test the Shelf</h3><p>A canon, institution, tradition, approved text, or hidden text is not automatically identical to God.</p></article>
-<article class="card"><div class="card-number">03</div><h3>Judge the Fruit</h3><p>Love, mercy, justice, humility, freedom, and faithfulness matter more than wealth, platform, or performance.</p></article>
-</div>
-</div>
-</section>
-<section id="more-books" aria-labelledby="more-books-title">
-<div class="container reader-panel">
-<div class="eyebrow">More by Bob Hayes</div>
-<h2 id="more-books-title">Where does the question take you next?</h2>
-<p>Explore prophecy, health or personal finances. Each book opens separately on Gumroad.</p>
-<div class="hero-actions">
-<a class="button secondary" href="https://bobsomest.gumroad.com/l/oxjkp">The Hidden Plan</a>
-<a class="button secondary" href="https://bobsomest.gumroad.com/l/zacqj">The Enemy Within</a>
-<a class="button secondary" href="https://bobsomest.gumroad.com/l/pkhag">Broke No More</a>
-</div>
-</div>
-</section>
-<section class="section-dark" id="standards">
-<div class="container">
-<div class="section-heading">
-<div class="eyebrow">Research Standards</div>
-<h2>Evidence Before <span class="gold">Certainty.</span></h2>
-<p>The credibility of Project Unveiled depends on making the line between evidence, interpretation, belief, inference, and speculation visible.</p>
-</div>
-<div class="grid">
-<article class="card"><div class="status">Facts</div><h3>Documented as Facts</h3><p>Historical claims are tied to identifiable sources and presented in context.</p></article>
-<article class="card"><div class="status">Interpretation</div><h3>Labeled Clearly</h3><p>Theological positions and reasonable inferences are not presented as unquestionable proof.</p></article>
-<article class="card"><div class="status">Uncertainty</div><h3>Admitted Openly</h3><p>Disputed, unknown, probable, possible, and unsupported remain valid conclusions.</p></article>
-<article class="card"><div class="status">Sources</div><h3>Primary Material First</h3><p>Ancient texts, official records, manuscripts, and identifiable historical documents receive priority.</p></article>
-<article class="card"><div class="status">Disagreement</div><h3>Major Positions Represented</h3><p>Qualified disagreement belongs on the page rather than being quietly removed.</p></article>
-<article class="card"><div class="status">Corrections</div><h3>Errors Corrected Openly</h3><p>Meaningful revisions should be identified rather than hidden or defended.</p></article>
-</div>
-</div>
-</section>
-<section id="book-system">
-<div class="container">
-<div class="section-heading">
-<div class="eyebrow">Everything in One Public System</div>
-<h2>Read the Message. <span class="gold">Check the Record.</span></h2>
-<p>The book, research support, references, ministry statement, author information, and correction process are all directly connected.</p>
-</div>
-<div class="grid">
-<article class="card"><div class="status">Book</div><h3>Thirteen Complete Chapters</h3><p>Start at the opening question and continue through the final call to tear the veil.</p><a class="card-link" href="/book/read/chapter-01.html">Begin Chapter One</a></article>
-<article class="card"><div class="status">Appendices</div><h3>Historical and Textual Support</h3><p>Review the approved shelf, texts beyond it, the timeline, reference index, and bibliography.</p><a class="card-link" href="/book/read/appendix-a.html">Open Appendix A</a></article>
-<article class="card"><div class="status">Timeline</div><h3>History Moves</h3><p>Step through ten interactive historical moments with original generated cinematic scenes.</p><a class="card-link" href="/book/timeline.html">Enter the Timeline</a></article>
-<article class="card"><div class="status">Reader</div><h3>Complete Table of Contents</h3><p>Every chapter and back-matter page is visible on one searchable reader index.</p><a class="card-link" href="/book/read/">Open Reader Home</a></article>
-</div>
-</div>
-</section>
-<section class="section-dark" id="support">
-<div class="container reader-system">
-<blockquote class="quote">
-        “Fear thou not; for I am with thee… I will uphold thee with the right hand of my righteousness.”
-        <cite>Isaiah 41:10, KJV</cite>
-</blockquote>
-<div class="reader-panel">
-<div class="eyebrow">Support Right Hand Ministry</div>
-<h2>Truth in print. <span class="gold">Love in action.</span></h2>
-<p>Support may help with printing, distribution, research, education, technology, continued writing, outreach, and practical service.</p>
-<div class="hero-actions">
-<a class="button" href="/store/checkout/index.php" data-pu-event="product_checkout_click">Buy the Complete Study Bundle — $7</a>
-<a class="button secondary" href="https://paypal.me/Bobsome1975" rel="noopener noreferrer" target="_blank" data-pu-event="paypal_click">Support Through PayPal</a>
-<a class="button secondary" href="/book/read/support-right-hand.html">Read the Ministry Statement</a>
-</div>
-<p class="edition">Personal support gifts are not represented as tax-deductible charitable donations unless formal tax-exempt status is established.</p>
-</div>
-</div>
-</section>
-<section>
-<div class="container cta">
-<div class="eyebrow">Questions, Sources and Corrections</div>
-<h2>Bring the <span class="gold">evidence.</span></h2>
-<p>Contact Robert J. Hayes regarding historical sources, factual corrections, publishing, ministry support, or collaboration.</p>
-<div class="cta-actions">
-<a class="button" href="/book/research.html#submit-correction">Submit Evidence or a Correction</a>
-<a class="button secondary" href="/book/research.html">Review the Research Standards</a>
-</div>
-</div>
-</section>
-<section id="pu-signup" aria-labelledby="pu-signup-title" data-version="7.3.1">
-  <h2 id="pu-signup-title">Begin the 7-Day Unveiled Journey</h2>
-  <p>One truth, one Scripture, and one honest question each day for seven days—free.</p>
-  <div class="pu-signup-promise">We do not sell, rent, or trade your personal information. Ever.</div>
-  <form id="pu-signup-form" novalidate>
-    <div class="pu-signup-grid">
-      <div class="pu-signup-field"><label for="pu-first-name">First name</label><input id="pu-first-name" name="first_name" maxlength="80" autocomplete="given-name" required></div>
-      <div class="pu-signup-field"><label for="pu-email">Email address</label><input id="pu-email" name="email" type="email" maxlength="190" autocomplete="email" required></div>
-      <button class="pu-signup-button" type="submit">Send Me Day One</button>
+  <div class="hero" id="project-unveiled">
+    <div class="hero-art">
+      <img src="/images/project-unveiled-sunrise.webp" alt="Project Unveiled — a living investigation of Scripture, history, and the times. Sunrise over Jerusalem through a torn crimson veil." width="1672" height="941" fetchpriority="high">
     </div>
-    <label class="pu-signup-consent"><input type="checkbox" name="consent" value="yes" required><span>I agree to receive the 7-Day Unveiled Journey and occasional Project Unveiled emails. I can unsubscribe at any time.</span></label>
-    <div class="pu-signup-hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
-    <input type="hidden" name="journey" value="7-day-unveiled">
-    <input type="hidden" name="consent_version" value="2026-07-v2">
-    <p class="pu-signup-small">We collect your first name, email address, signup time, source page, campaign tags, and privacy-safe abuse-prevention hashes. Read the <a href="/privacy.html">Privacy Policy</a>.</p>
-    <div class="pu-signup-status" role="status" aria-live="polite"></div>
-  </form>
-</section>
+    <div class="intro">
+      <div class="byline">By Robert J. Hayes</div>
+      <h1>Who Hung the <em>Veil Back Up?</em></h1>
+      <p class="hook">Jesus tore the veil. So when did asking an honest question become a sin?</p>
+      <div class="actions">
+        <a class="read" aria-label="Read the book free, starting with Chapter One" href="/book/read/chapter-01.html#start-reading">
+          Read the Book Free
+          <svg aria-hidden="true" width="20" height="18" viewBox="0 0 20 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M1 9h17m-7-7 7 7-7 7"/>
+          </svg>
+        </a>
+        <a class="bundle" href="/store/checkout/index.php" data-pu-event="product_checkout_click" data-product="project-unveiled-digital">Get the $7 Study Bundle</a>
+      </div>
+    </div>
+  </div>
+  <p class="motto"><span>The truth is not afraid of questions. <em>Lies are!</em></span></p>
 </main>
 <footer>
-<div class="container footer-grid">
-<div>
-<div class="footer-title">Project Unveiled by Robert J. Hayes</div>
-<div>Truth, evidence, honest questions, and the courage to seek.</div>
-<div>© 2026 Bobsome1.com</div>
-</div>
-<nav aria-label="Footer navigation" class="footer-links">
-<a href="/book/read/">Complete Reader</a>
-<a href="/book/read/chapter-01.html">Chapter One</a>
-<a href="/book/timeline.html">Timeline</a>
-<a href="/book/read/appendix-e.html">Works Consulted</a>
-<a href="/book/research.html#submit-correction">Corrections</a>
-<a href="/services/">Media + IT</a>
-</nav>
-</div>
-<div class="pu-support-footer" aria-label="Project support and privacy links"><a href="/book/read/support-right-hand.html" data-pu-event="support_page_click">Support the Work</a><span aria-hidden="true">◆</span><a href="/privacy.html">Privacy</a></div>
+  <div class="wrap">
+    <small>© 2026 Robert J. Hayes</small>
+    <nav aria-label="Reader resources">
+      <a href="/book/read/about-author.html">About the author</a>
+      <a id="reader-reviews" href="/book/reviews.html" data-pu-event="reviews_page_click">Reviews</a>
+      <a href="/unveiled/" data-pu-event="journey_cta_click">7-Day Journey</a>
+      <a href="/book/read/support-right-hand.html" data-pu-event="support_page_click">Support</a>
+      <a href="/privacy.html">Privacy</a>
+    </nav>
+  </div>
 </footer>
-<a class="floating-read" href="/book/read/">Read the Complete Book</a>
+<script>
+  // Keep bookmarks for the former homepage sections working on their dedicated pages.
+  const sections = {
+    '#more-books': '/store/#more-books',
+    '#pu-signup': '/unveiled/#journey-form',
+    '#support': '/book/#support',
+    '#timeline': '/book/timeline.html',
+    '#living-story': '/living-story/',
+    '#question-files': '/book/research.html#question-files',
+    '#mission': '/book/#purpose',
+    '#standards': '/book/research.html#standards',
+    '#book-system': '/book/read/'
+  };
+  if (sections[location.hash]) {
+    const destination = new URL(sections[location.hash], location.origin);
+    destination.search = location.search;
+    location.replace(destination.href);
+  }
+</script>
 <script id="project-unveiled-traffic-tracker" src="/project-unveiled-analytics/tracker.js?v=5" defer></script>
-<script src="/assets/js/project-unveiled-cinematic.js?v=1" defer></script>
-<a class="pu-support-float" href="/book/read/support-right-hand.html" data-pu-event="support_page_click" aria-label="Support Project Unveiled and Right Hand Ministry">Support the Work</a>
-<!-- PU_READER_SIGNUP_START -->
-
-<link rel="stylesheet" href="/book/signup-widget.css?v=731">
-<script src="/book/signup-widget.js?v=8" defer></script>
-<!-- PU_READER_SIGNUP_END -->
-
 </body>
 </html>
