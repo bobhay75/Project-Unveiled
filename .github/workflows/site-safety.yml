@@ -86,7 +86,18 @@ jobs:
         run: python3 scripts/validate_site.py
 
       - name: Render the packaged sunrise artwork on mobile and desktop
+        env:
+          HOMEPAGE_PREVIEWS: ${{ runner.temp }}/book-homepage
         run: python3 tests/deployment/sunrise-browser.py
+
+      - name: Preserve phone and desktop homepage previews
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: book-homepage-${{ github.run_id }}
+          path: ${{ runner.temp }}/book-homepage/*.png
+          if-no-files-found: warn
+          retention-days: 7
 
       - name: Test Living Story source grounding and private preview controls
         run: |
