@@ -4,8 +4,8 @@ The source for [bobsome1.com](https://bobsome1.com), including the complete publ
 
 ## Public entry points
 
-- `/` — Bobsome1 parent homepage and project directory
-- `/book/` — Project Unveiled book home
+- `/` — Project Unveiled by Robert J. Hayes, with direct links to Chapter One and the $7 study bundle
+- `/book/` — Project Unveiled overview and supporting materials
 - `/book/read/` — Complete reader and table of contents
 - `/book/read/chapter-01.html` — Start reading
 - `/book/timeline.html` — Interactive historical timeline
@@ -14,9 +14,11 @@ The source for [bobsome1.com](https://bobsome1.com), including the complete publ
 - `/truth/` — Published Truth Trials and question intake
 - `/truth/lab/` — Local-first Trust-Worthy claim-mapping and Source Sweep workbench
 - `/services/` — Bobsome1 Media + IT services and selected work
+- `/services/portfolio/` — Video ad portfolio
 - `/services/#contact` — Private problem brief form
 - `/owner/leads.php` — Protected owner inbox for problem briefs
 - `/store/` — Digital edition, fixed-scope service checkout, and partner paths
+- `/store/#more-books` — Other books by Bob Hayes
 
 ## Hosting
 
