@@ -45,7 +45,7 @@ body {
 }
 a { color: inherit; text-decoration: none; }
 a:hover { color: var(--gold); text-decoration: underline; text-underline-offset: .3em; }
-a:focus-visible { outline: 3px solid #ffe2ab; outline-offset: 5px; }
+a:focus-visible, summary:focus-visible { outline: 3px solid #ffe2ab; outline-offset: 5px; }
 .skip {
   position: fixed;
   top: .75rem;
@@ -168,7 +168,12 @@ h1 em { display: block; color: var(--gold); }
 footer { border-top: 1px solid var(--rule); color: #bfafa1; }
 footer .wrap { padding-block: 1.25rem; }
 footer .wrap, footer nav { font-size: .85rem; }
-footer nav { gap: 0 clamp(1rem, 2vw, 2rem); }
+footer nav { gap: 0 clamp(1rem, 2vw, 2rem); align-items: baseline; }
+footer small { font-size: inherit; }
+summary { padding-block: .75rem; cursor: pointer; }
+summary::marker { color: var(--gold); }
+summary:hover, details[open] summary { color: var(--gold); }
+details div { display: grid; }
 @media (max-width: 72rem) {
   :root { --gutter: 4vw; }
   .actions { gap: .6rem 1.25rem; }
@@ -204,7 +209,9 @@ footer nav { gap: 0 clamp(1rem, 2vw, 2rem); }
   .read { width: min(100%, 20rem); padding-block: 1rem; font-size: 1rem; }
   .motto { padding-top: 1.5rem; border-top: 1px solid var(--rule); }
   .motto::before, .motto::after { display: none; }
-  footer nav { column-gap: 1.25rem; }
+  footer nav { column-gap: 1.1rem; }
+  details[open] { flex-basis: 100%; text-align: center; }
+  details div { grid-template-columns: repeat(2, 1fr); }
 }
 </style>
 <script type="application/ld+json">
@@ -395,11 +402,17 @@ footer nav { gap: 0 clamp(1rem, 2vw, 2rem); }
 </main>
 <footer>
   <div class="wrap">
-    <small>© 2026 Robert J. Hayes</small>
-    <nav aria-label="Reader resources">
-      <a href="/book/read/about-author.html">About the author</a>
-      <a id="reader-reviews" href="/book/reviews.html" data-pu-event="reviews_page_click">Reviews</a>
-      <a href="/unveiled/" data-pu-event="journey_cta_click">7-Day Journey</a>
+    <small>© 2026 <a href="/book/read/about-author.html">Robert J. Hayes</a></small>
+    <nav aria-label="Reader links">
+      <details>
+        <summary>Reader resources</summary>
+        <div>
+          <a href="/book/">Book overview</a>
+          <a id="reader-reviews" href="/book/reviews.html" data-pu-event="reviews_page_click">Reviews</a>
+          <a href="/unveiled/" data-pu-event="journey_cta_click">7-Day Journey</a>
+          <a href="/truth/today.php">Today's Trial</a>
+        </div>
+      </details>
       <a href="/book/read/support-right-hand.html" data-pu-event="support_page_click">Support</a>
       <a href="/privacy.html">Privacy</a>
     </nav>
@@ -416,13 +429,17 @@ footer nav { gap: 0 clamp(1rem, 2vw, 2rem); }
     '#question-files': '/book/research.html#question-files',
     '#mission': '/book/#purpose',
     '#standards': '/book/research.html#standards',
+    '#reader-reviews': '/book/reviews.html',
     '#book-system': '/book/read/'
   };
-  if (sections[location.hash]) {
+  function openBookSection() {
+    if (!sections[location.hash]) return;
     const destination = new URL(sections[location.hash], location.origin);
     destination.search = location.search;
     location.replace(destination.href);
   }
+  window.addEventListener('hashchange', openBookSection);
+  openBookSection();
 </script>
 <script id="project-unveiled-traffic-tracker" src="/project-unveiled-analytics/tracker.js?v=5" defer></script>
 </body>
