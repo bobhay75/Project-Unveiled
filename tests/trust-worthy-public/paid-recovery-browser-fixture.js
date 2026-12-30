@@ -3,6 +3,11 @@
  let state=scenario==='completed'?'completed':scenario==='pending'?'finishing':'paid',attempts=0;
  const caseId=document.querySelector('[name="case_id"]').value;
  const finding={ok:true,investigation_id:'TW-P-SYNTHETIC-RECOVERY',claim:'Synthetic original paid claim',verdict:'MIXED',probability:47,analysis:'Saved synthetic finding <img src=x onerror=alert(1)> remains text.',sources:[{url:'https://example.com/evidence',title:'Synthetic evidence'}],metrics:{evidence_floor_met:true,unique_sources:1,source_families:1}};
+ finding.sources.push({url:'https://example.org/second',title:'Synthetic second source'});
+ finding.event_connections=[{record_id:'BX-2025',status:'unresolved',premises:[
+  {date:'2025-01-01',action:'filed',references:[{url:finding.sources[0].url,family:'example.com',stages:['primary']}]},
+  {date:'2025-03-12',action:'withdrawn',references:[{url:finding.sources[1].url,family:'example.org',stages:['counter']}]},
+ ],inference:{rule:'Calendar order',steps:['P1 precedes P2 by date.'],conclusion:'Conditional sequence',test:'Check original dates.'}}];
  let exported=null;const originalBlob=URL.createObjectURL,originalClick=HTMLAnchorElement.prototype.click;
  URL.createObjectURL=function(blob){exported=blob;return originalBlob.call(URL,blob)};
  HTMLAnchorElement.prototype.click=function(){if(this.download)return;return originalClick.call(this)};
@@ -39,10 +44,11 @@
     }else check(attempts===0,'Reloaded completion did not create a provider run');
     check(!result.hidden&&document.getElementById('paidProbability').textContent==='47%','Saved finding recovered into visible controls');
     check(document.getElementById('paidAnalysis').textContent===finding.analysis&&!document.getElementById('paidAnalysis').querySelector('img'),'Recovered analysis is text, not executable markup');
+    check(result.querySelector('.event-connections')?.textContent.includes('Check original dates.'),'Saved connections and reasoning recovered');
     check(button.disabled,'Completed case cannot be submitted again');
     check(requests.filter(request=>request.url==='/truth/paid-status.php').every(request=>request.fields.recovery_token&&!request.fields.resume_token),'Read-only polling sends only the recovery capability');
     document.getElementById('exportPaidFinding').click();const download=JSON.parse(await exported.text());
-    check(download.result.investigation_id===finding.investigation_id&&!JSON.stringify(download).includes('recovery_token'),'Recovered finding can be exported without credentials');
+    check(download.result.investigation_id===finding.investigation_id&&download.result.event_connections[0].record_id==='BX-2025'&&!JSON.stringify(download).includes('recovery_token'),'Recovered finding can be exported without credentials');
    }
    return {passed:true,checks,requests:requests.length,providerSubmissions:attempts};
   }catch(error){return {passed:false,checks,error:String(error),requests:requests.length,providerSubmissions:attempts};}

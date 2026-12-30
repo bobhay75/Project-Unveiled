@@ -149,9 +149,10 @@ function tw_deep_run_reuse_v1(string $question, string $context = '', ?callable 
         ? "The evidence floor is met. Begin with exactly: VERDICT: one of SUPPORTED, LIKELY, MIXED, UNLIKELY, CONTRADICTED; then PROBABILITY: integer 0-100. Explain verified facts, inferences, misleading framing or omissions, strongest evidence, strongest counterevidence, dependency/echo risks, genuinely distinct evidence paths, unresolved unknowns, and why the probability is not higher or lower."
         : "The evidence floor is NOT met. Begin with exactly: VERDICT: INSUFFICIENT EVIDENCE — NO VERDICT and PROBABILITY: NONE. Explain the failed gate, evidence found, dependency risks, unresolved gaps, and what additional research would be required.";
 
+    $connections = tw_event_connections($passes);
     $synthesis = tw_deep_provider_pass(
         $baseSystem,
-        $subject . "\n\nCONFIRMED CLAIM MAP:\n" . $decompose['text'] . "\n\nCOMPACT EVIDENCE PACKET:\n" . $synthesisPacket . "\n\n" . $diversityNote . "\n\n" . $synthesisInstruction,
+        $subject . "\n\nCONFIRMED CLAIM MAP:\n" . $decompose['text'] . "\n\nCOMPACT EVIDENCE PACKET:\n" . $synthesisPacket . "\n\n" . $diversityNote . tw_event_review($connections) . "\n\n" . $synthesisInstruction,
         false
     );
     if (!($synthesis['ok'] ?? false)) return $synthesis;
@@ -215,5 +216,6 @@ function tw_deep_run_reuse_v1(string $question, string $context = '', ?callable 
         'verdict'=>$verdict,
         'probability'=>$probability,
         'analysis'=>$synthesis['text'],
+        'event_connections'=>$connections,
     ];
 }

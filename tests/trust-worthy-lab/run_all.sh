@@ -47,6 +47,7 @@ if command -v php >/dev/null 2>&1; then
   php tests/trust-worthy-public/paid-funnel-contract.php
   php tests/trust-worthy-public/story-scout-contract.php
   php tests/trust-worthy-public/source-family.php
+  php tests/trust-worthy-public/event-connections.php
   php tests/trust-worthy-public/deep-auth.php
   php tests/trust-worthy-lab/prosper-authorization.php
   python3 tests/trust-worthy-lab/prosper-authorization-http.py

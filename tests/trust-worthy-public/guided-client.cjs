@@ -44,3 +44,18 @@ test('follow-up remains bounded, carries source leads, and never treats the prio
   assert.throws(() => branchFields(result, 'Unsupported branch'));
   assert.equal(sourceUrl('https://user:pass@example.com'), ''); assert.equal(sourceUrl('/relative'), ''); assert.equal(sourceUrl('javascript:alert(1)'), '');
 });
+test('unresolved links require cited premises, an explicit inference and a disconfirmation test', () => {
+  const sources = [{ url: 'https://example.com/a' }, { url: 'https://example.org/b' }];
+  const premises = sources.map(({ url }, i) => ({
+    date: '2025-01-0' + (i + 1), action: i ? 'published' : 'filed',
+    references: [{url, family: new URL(url).hostname, stages: [i ? 'counter' : 'primary']}],
+  }));
+  const inference = {rule: 'Calendar order', steps: ['P1 precedes P2 by date.'], conclusion: 'Conditional order', test: 'Check original dates.'};
+  const link = {record_id: 'BX-2025', status: 'unresolved', premises, inference};
+  const linked = {...result, sources, event_connections: [link]};
+  assert.equal(validFinding(linked), true);
+  assert.equal(validFinding({...linked, sources: [sources[0]]}), false);
+  for (const bad of [{status: 'verified'}, {premises: [premises[0]]}, {inference: {...inference, test: ''}}, {inference: {...inference, steps: []}}]) {
+    assert.equal(validFinding({...linked, event_connections: [{...link, ...bad}]}), false);
+  }
+});

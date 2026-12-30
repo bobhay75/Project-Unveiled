@@ -7,11 +7,73 @@
   const cut = (text, count) => Array.from(String(text)).slice(0, count).join('');
   function validFinding(result) {
     if (!result || typeof result !== 'object' || result.ok !== true || typeof result.analysis !== 'string' || !result.analysis.trim() || !Array.isArray(result.sources) || !result.metrics || typeof result.metrics !== 'object') return false;
+    if (!validConnections(result)) return false;
     if (result.verdict === noVerdict) return result.probability === null;
     return result.metrics.evidence_floor_met === true && verdicts.has(result.verdict) && Number.isInteger(result.probability) && result.probability >= 0 && result.probability <= 100;
   }
   function sourceUrl(value) {
     try { const url = new URL(value); return /^https?:$/.test(url.protocol) && !url.username && !url.password ? url.href : ''; } catch { return ''; }
+  }
+  function validConnections(result) {
+    const links = result.event_connections;
+    if (links === undefined) return true; // Saved cases from before event comparison.
+    if (!Array.isArray(links) || links.length > 12) return false;
+    const urls = new Set(result.sources.map(source => sourceUrl(source?.url)).filter(Boolean));
+    return links.every(link => {
+      if (link?.status !== 'unresolved' || typeof link.record_id !== 'string' ||
+          !Array.isArray(link.premises) || link.premises.length < 2 || link.premises.length > 24) return false;
+      const inference = link.inference;
+      if (!inference || !Array.isArray(inference.steps) || !inference.steps.length ||
+          ![inference.rule, ...inference.steps, inference.conclusion, inference.test].every(value => typeof value === 'string' && value.trim())) return false;
+      const families = new Set();
+      for (const premise of link.premises) {
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(premise?.date) || typeof premise.action !== 'string' ||
+            !Array.isArray(premise.references) || !premise.references.length) return false;
+        for (const ref of premise.references) {
+          if (!urls.has(sourceUrl(ref?.url)) || typeof ref.family !== 'string' || !ref.family ||
+              !Array.isArray(ref.stages) || !ref.stages.length || !ref.stages.every(stage => stages.has(stage))) return false;
+          families.add(ref.family);
+        }
+      }
+      return families.size >= 2;
+    });
+  }
+  function renderConnections(analysis, result) {
+    analysis.parentElement.querySelector('.event-connections')?.remove();
+    if (result.event_connections === undefined) return;
+    const panel = document.createElement('section');
+    panel.className = 'event-connections sources';
+    const add = (parent, tag, text) => {
+      const element = document.createElement(tag);
+      element.textContent = text;
+      parent.appendChild(element);
+      return element;
+    };
+    add(panel, 'h3', 'Connections across sources');
+    if (!result.event_connections.length) {
+      add(panel, 'p', 'No qualifying event pair emerged from the available records. Other connections may exist.');
+    } else {
+      add(panel, 'p', 'These links remain unresolved. The AI extracted the actions and dates. Check the original records for reused IDs or a shared source. A sequence alone cannot establish cause, intent or independent confirmation.');
+    }
+    for (const link of result.event_connections) {
+      const group = add(panel, 'article', '');
+      add(group, 'h4', 'Shared record ID · ' + link.record_id);
+      link.premises.forEach((premise, index) => {
+        add(group, 'strong', 'P' + (index + 1) + ' · ' + premise.date + ' · ' + premise.action);
+        for (const ref of premise.references) {
+          const a = add(group, 'a', ref.family + ' · ' + ref.stages.join(', '));
+          a.href = sourceUrl(ref.url);
+          a.target = '_blank';
+          a.rel = 'noopener noreferrer';
+        }
+      });
+      add(group, 'p', link.inference.rule);
+      const steps = add(group, 'ol', '');
+      link.inference.steps.forEach(step => add(steps, 'li', step));
+      add(group, 'strong', link.inference.conclusion);
+      add(group, 'p', link.inference.test);
+    }
+    analysis.after(panel);
   }
   async function readStream(response, onEvent, { allowPaywall = true, maxBytes = 2097152 } = {}) {
     if (!response.ok) throw new Error(`Investigation request stopped (${response.status}). No completed result was received.`);
@@ -87,7 +149,7 @@
     for (const [name, value] of Object.entries(fields)) { const input = document.createElement('input'); input.type = 'hidden'; input.name = name; input.value = value; form.appendChild(input); }
     document.body.appendChild(form); form.submit(); form.remove();
   }
-  const api = { validFinding, sourceUrl, readStream, branchFields, downloadFinding, openBranch };
+  const api = { validFinding, sourceUrl, renderConnections, readStream, branchFields, downloadFinding, openBranch };
   if (typeof module === 'object' && module.exports) module.exports = api;
   else root.TrustWorthyClient = api;
 })(typeof window === 'object' ? window : globalThis);
